@@ -102,6 +102,7 @@ export function App() {
           <MobileGuide />
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[
+              ['Sales pitch templates', 'Download five editable sales decks, including MVP 0 funding, architecture and stakeholder diligence.', '/templates/sales-pitch/index.html'],
               ['Introduction', 'The why, the package model, and the fastest route from idea to a clean starter.', '/docs/introduction.html'],
               ['Architecture', 'UI, contracts, Supabase adapters, region defaults, and service-candidate boundaries.', null],
               ['Security boundaries', 'What is reusable, what stays isolated, and how privileged operations are handled.', '/docs/security-boundaries.html'],
