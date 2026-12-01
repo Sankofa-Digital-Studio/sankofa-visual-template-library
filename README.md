@@ -107,6 +107,10 @@ npm run build
 
 Use the package imports shown in the inventory and follow the [integration example](examples/ui-consumer/App.jsx). The showcase provides component usage and integration snippets. Internal templates are available through the repository source for authorized maintainers.
 
+## Sales pitch templates
+
+Open **Documentation** and choose **Sales pitch templates** to download the executive, finance, system architecture, delivery and stakeholder decks. The [pack guide](public/templates/sales-pitch/README.md) describes how to use each deck.
+
 ## Mobile and offline
 
 Open **Documentation → Mobile navigation and offline use** in the showcase for the implementation notes, React and Angular integration guidance, and a component-by-component reference.
