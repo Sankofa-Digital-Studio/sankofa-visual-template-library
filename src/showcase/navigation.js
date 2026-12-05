@@ -43,12 +43,23 @@ export function useShowcaseNavigation() {
   const [route, setRoute] = useState(readRoute);
   const mainRef = useRef(null);
   const pending = useRef(null);
+  const entryKey = useRef(history.state?.showcaseEntry || crypto.randomUUID());
+  const positions = useRef(new Map());
 
   useEffect(() => {
     const previous = history.scrollRestoration;
     history.scrollRestoration = 'manual';
+    history.replaceState({ ...history.state, showcaseEntry: entryKey.current }, '');
     const onPop = () => {
-      pending.current = { restore: history.state?.showcaseScroll, focus: true };
+      positions.current.set(entryKey.current, {
+        ...positions.current.get(entryKey.current), y: window.scrollY,
+      });
+      entryKey.current = history.state?.showcaseEntry || crypto.randomUUID();
+      history.replaceState({ ...history.state, showcaseEntry: entryKey.current }, '');
+      pending.current = {
+        restore: positions.current.get(entryKey.current) || history.state?.showcaseScroll,
+        focus: true,
+      };
       setRoute(readRoute());
     };
     window.addEventListener('popstate', onPop);
@@ -77,9 +88,14 @@ export function useShowcaseNavigation() {
     const href = routeHref(next);
     if (href === window.location.pathname + window.location.search) return;
     if (!replace) {
-      history.replaceState({ ...history.state, showcaseScroll: { y: window.scrollY, anchor } }, '');
+      const position = { y: window.scrollY, anchor };
+      positions.current.set(entryKey.current, position);
+      history.replaceState({ ...history.state, showcaseScroll: position }, '');
+      entryKey.current = crypto.randomUUID();
     }
-    history[replace ? 'replaceState' : 'pushState'](replace ? history.state : {}, '', href);
+    history[replace ? 'replaceState' : 'pushState'](
+      replace ? history.state : { showcaseEntry: entryKey.current }, '', href,
+    );
     pending.current = { focus };
     setRoute(next);
   }

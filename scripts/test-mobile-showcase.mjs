@@ -56,6 +56,8 @@ try {
   await target.click();
   await page.getByRole('tab', { name: /Export Code/ }).click();
   assert.match(page.url(), /component=use-scroll-lock.*tab=export/);
+  await page.evaluate(() => window.scrollTo(0, 360));
+  const detailPosition = await page.evaluate(() => window.scrollY);
   await page.goBack();
   target = page.getByRole('link', { name: 'useScrollLock Custom Hook', exact: true });
   await target.waitFor();
@@ -63,6 +65,43 @@ try {
   assert.ok(Math.abs((await page.evaluate(() => scrollY)) - position) < 40);
   await page.goForward();
   assert.equal(await page.getByRole('tab', { name: /Export Code/ }).getAttribute('aria-selected'), 'true');
+  assert.ok(Math.abs((await page.evaluate(() => scrollY)) - detailPosition) < 40,
+    'Forward should restore the detail reading position');
+
+  await page.goto(origin + '/?view=library&category=Foundations&q=button');
+  assert.equal(await page.getByRole('link', { name: 'Components', exact: true }).getAttribute('aria-current'), 'page');
+  await page.evaluate(() => {
+    for (const link of document.querySelectorAll('nav[aria-label="Primary navigation"] a')) {
+      link.textContent += 'LongUnbrokenDestinationLabel';
+      link.style.fontSize = '24px';
+    }
+  });
+  await page.waitForFunction(() => {
+    const bar = document.querySelector('.sankofa-navigation');
+    const shell = document.querySelector('.sankofa-nav-clearance');
+    return parseFloat(getComputedStyle(shell).paddingBottom) >= bar.getBoundingClientRect().height;
+  });
+  const navigationLayout = await page.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth - innerWidth,
+    linksFit: [...document.querySelectorAll('nav[aria-label="Primary navigation"] a')]
+      .every((link) => link.scrollWidth <= link.clientWidth + 1),
+  }));
+  assert.ok(navigationLayout.overflow <= 1 && navigationLayout.linksFit,
+    'Enlarged, unbroken navigation labels should wrap without horizontal overflow');
+
+  await page.goto(origin + '/?view=library');
+  target = page.getByRole('link', { name: 'useScrollLock Custom Hook', exact: true });
+  await target.scrollIntoViewIfNeeded();
+  const anchorTop = await target.evaluate((node) => node.getBoundingClientRect().top);
+  await page.evaluate(() => {
+    const inserted = document.createElement('div');
+    inserted.style.height = '180px';
+    document.querySelector('main').prepend(inserted);
+    return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  assert.ok(Math.abs((await target.evaluate((node) => node.getBoundingClientRect().top)) - anchorTop) < 3,
+    'Content inserted above the viewport should preserve the visible reading position');
+  console.log('Verified active parent navigation, enlarged labels, bottom clearance, anchoring, and Forward restoration.');
 
   for (const { id } of COMPONENT_REGISTRY) {
     await page.goto(origin + '/?component=' + id);
@@ -72,6 +111,27 @@ try {
     assert.ok(width.body <= width.viewport + 1, `${id} overflows the mobile viewport (${width.body} > ${width.viewport})`);
   }
   console.log(`Checked all ${COMPONENT_REGISTRY.length} previews at 320px, plus browser history and scroll restoration.`);
+
+  await page.goto(origin + '/?component=offline-sync-status');
+  await page.getByRole('checkbox', { name: 'Simulate lost acknowledgement' }).check();
+  await page.getByRole('button', { name: 'Queue sample' }).click();
+  await page.getByText('1 simulated receipts on this device', { exact: true }).waitFor();
+  await page.getByRole('status').filter({ hasText: 'Waiting to send' }).waitFor();
+  await page.reload();
+  await page.getByRole('status').filter({ hasText: /^Sent$/ }).waitFor();
+  await page.getByText('1 simulated receipts on this device', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Save for offline' }).click();
+  await page.getByText('Saved on this device.', { exact: true }).waitFor();
+  await context.setOffline(true);
+  await page.getByRole('button', { name: 'Queue sample' }).click();
+  await page.getByRole('status').filter({ hasText: 'Waiting to send' }).waitFor();
+  await context.setOffline(false);
+  await page.getByText('2 simulated receipts on this device', { exact: true }).waitFor();
+  await page.waitForFunction(() => [...document.querySelectorAll('[aria-label="Offline recovery demo"] [role="status"]')]
+    .filter((node) => node.textContent === 'Sent').length === 2);
+  await page.getByRole('button', { name: 'Remove offline copy' }).click();
+  await page.getByText('Offline copy removed.', { exact: true }).waitFor();
+  console.log('Verified simulated acknowledgement loss, reopen recovery, offline queueing and reconnect with two unique receipts.');
 
   await page.goto(origin + '/?component=video-modal');
   await page.getByRole('button', { name: 'Save for offline' }).click();

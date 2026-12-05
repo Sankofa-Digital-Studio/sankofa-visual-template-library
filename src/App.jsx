@@ -41,7 +41,7 @@ export function App() {
       <Header componentCount={COMPONENT_REGISTRY.length} />
       <div className="mx-auto grid max-w-screen-2xl md:grid-cols-[11rem_minmax(0,1fr)] md:gap-4 md:px-4">
         <div className="md:pt-4">
-          <ResponsiveNavigation links={links} activeHref={routeHref(viewRoute(activeView))}
+          <ResponsiveNavigation links={links} activeId={activeView}
             onNavigate={(event, id) => followRoute(event, () => setActiveView(id))} />
         </div>
         <main id="showcase-main" ref={mainRef} tabIndex={-1} className="min-w-0">
