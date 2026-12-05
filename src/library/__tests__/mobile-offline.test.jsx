@@ -5,6 +5,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Drawer, Modal, OfflineSaveButton, OfflineSyncStatus } from '../components';
 import { createOfflineOutbox } from '../offline/outbox.js';
 import { useOfflineCatalogue } from '../../showcase/offline/useOfflineCatalogue';
+import { localTransaction, openLocalDatabase } from '../offline/database.js';
+import { ResponsiveNavigation } from '../navigation/ResponsiveNavigation';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -73,6 +75,94 @@ it('allows an explicit retry after a rejected operation', async () => {
   await outbox.enqueue({}, 'retry-me');
   expect(await outbox.drain()).toEqual([expect.objectContaining({ status: 'needs-attention' })]);
   expect(await outbox.retry('retry-me')).toEqual([expect.objectContaining({ status: 'sent' })]);
+});
+
+it('announces writes enqueued after start and each acknowledgement transition', async () => {
+  let acknowledge;
+  const send = vi.fn(() => new Promise((resolve) => { acknowledge = resolve; }));
+  const outbox = createOfflineOutbox({ scope: crypto.randomUUID(), send });
+  const onChange = vi.fn();
+  const stop = outbox.start({ onChange });
+  await waitFor(() => expect(onChange).toHaveBeenCalledWith([]));
+  await outbox.enqueue({ content: 'New draft' }, 'new-draft');
+  await waitFor(() => expect(send).toHaveBeenCalledOnce());
+  expect(onChange.mock.calls.map(([entries]) => entries[0]?.status)).toEqual(
+    expect.arrayContaining(['queued', 'sending']),
+  );
+  expect((await outbox.list())[0]).toMatchObject({ status: 'sending', payload: { content: 'New draft' } });
+  acknowledge();
+  await outbox.drain();
+  expect(onChange).toHaveBeenLastCalledWith([expect.objectContaining({ status: 'sent' })]);
+  stop();
+  const calls = onChange.mock.calls.length;
+  await outbox.remove('new-draft');
+  expect(onChange).toHaveBeenCalledTimes(calls);
+});
+
+it('recovers an interrupted sending record without replacing its operation ID', async () => {
+  const scope = crypto.randomUUID();
+  const db = await openLocalDatabase('sankofa-outbox:' + scope, ['operations']);
+  await localTransaction(db, 'operations', 'readwrite', (store) => store.put({
+    id: 'interrupted', payload: { answer: 42 }, status: 'sending', createdAt: 1,
+  }));
+  db.close();
+  const send = vi.fn().mockResolvedValue(undefined);
+  const outbox = createOfflineOutbox({ scope, send });
+  expect(await outbox.drain()).toEqual([expect.objectContaining({ id: 'interrupted', status: 'sent' })]);
+  expect(send).toHaveBeenCalledWith(expect.objectContaining({ id: 'interrupted', payload: { answer: 42 } }));
+});
+
+it('rejects reuse of an unsent ID for a different payload', async () => {
+  const outbox = createOfflineOutbox({ scope: crypto.randomUUID(), send: vi.fn() });
+  await outbox.enqueue({ answer: 'original' }, 'same-id');
+  await expect(outbox.enqueue({ answer: 'changed' }, 'same-id')).rejects.toThrow('different payload');
+  expect((await outbox.list())[0].payload).toEqual({ answer: 'original' });
+});
+
+it('drains an operation added while another operation awaits acknowledgement', async () => {
+  let acknowledge;
+  const send = vi.fn().mockImplementationOnce(() => new Promise((resolve) => { acknowledge = resolve; }))
+    .mockResolvedValue(undefined);
+  const outbox = createOfflineOutbox({ scope: crypto.randomUUID(), send });
+  await outbox.enqueue({ value: 1 }, 'first');
+  const stop = outbox.start();
+  await waitFor(() => expect(send).toHaveBeenCalledOnce());
+  await outbox.enqueue({ value: 2 }, 'second');
+  acknowledge();
+  await outbox.drain();
+  expect(send.mock.calls.map(([entry]) => entry.id)).toEqual(['first', 'second']);
+  expect((await outbox.list()).map((entry) => entry.status)).toEqual(['sent', 'sent']);
+  stop();
+});
+
+it('keeps the active parent destination when its URL contains filters', () => {
+  render(<ResponsiveNavigation activeId="library" links={[
+    { id: 'overview', href: '/', label: 'Overview' },
+    { id: 'library', href: '/?view=library', label: 'Components' },
+  ]} />);
+  expect(screen.getByRole('link', { name: 'Components' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('link', { name: 'Overview' })).not.toHaveAttribute('aria-current');
+});
+
+it('measures navigation clearance again when text size changes and releases the observer', () => {
+  let resized;
+  const disconnect = vi.fn();
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(callback) { resized = callback; }
+    observe() {}
+    disconnect = disconnect;
+  });
+  const { container, unmount } = render(<div className="sankofa-nav-clearance">
+    <ResponsiveNavigation links={[{ href: '/', label: 'DocumentationWithAnUnbrokenLabel' }]} />
+  </div>);
+  const shell = container.firstChild;
+  const bar = screen.getByRole('navigation');
+  vi.spyOn(bar, 'getBoundingClientRect').mockReturnValue({ height: 132.5 });
+  resized();
+  expect(shell.style.getPropertyValue('--sankofa-nav-height')).toBe('133px');
+  unmount();
+  expect(disconnect).toHaveBeenCalledOnce();
+  expect(shell.style.getPropertyValue('--sankofa-nav-height')).toBe('');
 });
 
 it('contains focus and releases scroll lock after the last overlay closes', () => {

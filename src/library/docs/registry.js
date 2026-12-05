@@ -39,6 +39,7 @@ const RAW_COMPONENT_REGISTRY = [
       props: [
         { name: 'links', type: 'Array<{ href, label, id? }>', default: '[]', description: 'Ordered destinations with real URLs.' },
         { name: 'activeHref', type: 'string', description: 'URL to mark as the current page.' },
+        { name: 'activeId', type: 'string', description: 'Optional active destination ID; takes precedence over activeHref for nested or filtered routes.' },
       ],
       exportCode: "import { ResponsiveNavigation } from './library';",
       mainJsxCode: '<ResponsiveNavigation links={[{ href: "/", label: "Overview" }, { href: "/components", label: "Components" }]} activeHref="/" />',
