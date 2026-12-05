@@ -120,6 +120,8 @@ try {
   await page.reload();
   await page.getByRole('status').filter({ hasText: /^Sent$/ }).waitFor();
   await page.getByText('1 simulated receipts on this device', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Save for offline' }).click();
+  await page.getByText('Saved on this device.', { exact: true }).waitFor();
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Queue sample' }).click();
   await page.getByRole('status').filter({ hasText: 'Waiting to send' }).waitFor();
@@ -127,6 +129,8 @@ try {
   await page.getByText('2 simulated receipts on this device', { exact: true }).waitFor();
   await page.waitForFunction(() => [...document.querySelectorAll('[aria-label="Offline recovery demo"] [role="status"]')]
     .filter((node) => node.textContent === 'Sent').length === 2);
+  await page.getByRole('button', { name: 'Remove offline copy' }).click();
+  await page.getByText('Offline copy removed.', { exact: true }).waitFor();
   console.log('Verified simulated acknowledgement loss, reopen recovery, offline queueing and reconnect with two unique receipts.');
 
   await page.goto(origin + '/?component=video-modal');
