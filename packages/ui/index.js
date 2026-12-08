@@ -23,3 +23,15 @@ export { FilterToolbar } from '../../src/library/commerce/FilterToolbar.jsx';
 export { GroupedTabNav } from '../../src/library/navigation/GroupedTabNav.jsx';
 export { ProgressBar } from '../../src/library/foundations/ProgressBar.jsx';
 export { Sparkline } from '../../src/library/operations/Sparkline.jsx';
+export { NativePromptDialog } from '../../src/library/foundations/NativePromptDialog.jsx';
+export { ContainerAdaptiveSurface } from '../../src/library/foundations/ContainerAdaptiveSurface.jsx';
+export { BlockingBusyOverlay } from '../../src/library/feedback/BlockingBusyOverlay.jsx';
+export {
+  normalizeDialogOptions,
+  createNativeDialogController,
+  installDialogClosedByFallback,
+  installInvokerCommandsFallback,
+  nextPaint,
+  syncInertTarget,
+  createBlockingLoaderController,
+} from '../../src/library/native/index.js';

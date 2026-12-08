@@ -65,3 +65,24 @@ npm run build
 Open **Documentation → Mobile navigation and offline use** in the showcase for the implementation notes, React and Angular integration guidance, and a component-by-component reference.
 
 Run `npm run build` and `npm run preview` to exercise offline saving. The worker is registered only in production builds. For verification, run `npm test`, then install Chromium with `npx playwright-core install chromium` and run `npm run test:browser` against the built output. Set `CHROMIUM_PATH` to use an existing Chromium binary.
+
+---
+
+## Native Web-Platform Primitives (62-Component Registry)
+
+Framework-agnostic, zero-dependency primitives promoted from downstream Sankofa projects (including `prismview`) live under `src/library/native/` alongside their React 19 showcase wrappers:
+
+- **`NativePromptDialog`** + `src/library/native/nativeDialogs.js`: Accessible native `<dialog closedby="any">` + `<form method="dialog">` confirm/prompt controller (automatic IME-safe Enter submit, masked PIN inputs, `returnValue = ""` reset, synchronous open + Promise queuing, plus `closedby` & `commandfor` fallbacks).
+- **`BlockingBusyOverlay`** + `src/library/native/overlayInert.js`: Full-screen blocking loader with automatic `inert` toggling on the app shell and a 60 ms `nextPaint()` fallback so throttled mobile tabs never deadlock.
+- **`ContainerAdaptiveSurface`** + `src/library/native/native-primitives.css`: `@container` self-adapting card/toolbar surfaces, `@starting-style` + `transition-behavior: allow-discrete` modal transitions, standard `scrollbar-color`/`scrollbar-width`, `scrollbar-gutter: stable`, and `text-wrap: balance`/`pretty`.
+
+See [docs/native-web-primitives.md](docs/native-web-primitives.md) and [src/library/docs/provenance.json](src/library/docs/provenance.json) for full API details and the upstream-to-downstream promotion trail.
+
+## Community Standards & Governance
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Branching (`main` / `dev` / `feat/*`), Conventional Commits, quality gates, and component promotion workflow
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Contributor Covenant community expectations
+- [SECURITY.md](SECURITY.md) — Vulnerability disclosure process and SLA
+- [SUPPORT.md](SUPPORT.md) — Documentation and issue routing
+- [CHANGELOG.md](CHANGELOG.md) — Release and promotion history
+- [LICENSE](LICENSE) — Apache License 2.0

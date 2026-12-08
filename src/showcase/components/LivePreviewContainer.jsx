@@ -22,6 +22,9 @@ import {
   OfflineSyncStatus,
   Drawer,
   LegalPolicyPage,
+  NativePromptDialog,
+  BlockingBusyOverlay,
+  ContainerAdaptiveSurface,
 } from '../../library/components';
 import { Play, Sparkles, Image, Bell, Layers, CheckCircle } from 'lucide-react';
 import ImportedComponentPreview from './ImportedComponentPreview';
@@ -41,6 +44,9 @@ export const LivePreviewContainer = ({ componentId }) => {
   const [previewLink, setPreviewLink] = useState('#example-overview');
   const [previewSaved, setPreviewSaved] = useState(false);
   const [previewSync, setPreviewSync] = useState('queued');
+  const [nativeDialogOpen, setNativeDialogOpen] = useState(false);
+  const [nativeDialogResult, setNativeDialogResult] = useState('');
+  const [busyDemoOpen, setBusyDemoOpen] = useState(false);
 
   // Custom hook test
   useScrollLock(isScrollLocked);
@@ -99,6 +105,61 @@ export const LivePreviewContainer = ({ componentId }) => {
   switch (componentId) {
     case 'legal-policy-kit':
       return <LegalPolicyPage config={{ projectName: 'Example storefront', companyName: 'Example Studio', contactEmail: 'hello@example.com', projectType: 'commerce' }} policyId="privacy" />;
+    case 'native-prompt-dialog':
+      return (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className="min-h-11 rounded-xl bg-amber-400 px-4 text-xs font-semibold text-slate-950" onClick={() => setNativeDialogOpen(true)}>
+              Open Native Prompt Dialog
+            </button>
+            {nativeDialogResult && <span className="text-xs text-slate-300">Last result: <strong>{nativeDialogResult}</strong></span>}
+          </div>
+          <NativePromptDialog
+            isOpen={nativeDialogOpen}
+            mode="prompt"
+            title="Jump to Record"
+            message="Enter a record number (uses native <dialog> + <form method='dialog'>)."
+            placeholder="e.g. 42"
+            inputMode="numeric"
+            confirmLabel="Jump"
+            onResolve={(val) => {
+              setNativeDialogOpen(false);
+              setNativeDialogResult(val === null ? 'Canceled' : `Submitted "${val}"`);
+            }}
+          />
+        </div>
+      );
+    case 'blocking-busy-overlay':
+      return (
+        <div className="space-y-3">
+          <button type="button" className="min-h-11 rounded-xl border border-slate-700 bg-slate-900 px-4 text-xs font-semibold text-white" onClick={() => setBusyDemoOpen((v) => !v)}>
+            {busyDemoOpen ? 'Dismiss Busy Loader' : 'Simulate Blocking Loader'}
+          </button>
+          <BlockingBusyOverlay
+            inline
+            isBusy={busyDemoOpen}
+            title="Indexing 24,728 media files…"
+            subtitle="Underlying app shell marked inert until complete"
+          />
+        </div>
+      );
+    case 'container-adaptive-surface':
+      return (
+        <ContainerAdaptiveSurface
+          badge="CSS @container"
+          title="Self-Adapting Component Surface"
+          description="Adapts its header, actions, and toolbar to its own inline container width rather than viewport breakpoints."
+          actions={<button type="button" className="min-h-11 rounded-xl bg-amber-400 px-3.5 text-xs font-semibold text-slate-950">Primary Action</button>}
+          toolbar={
+            <>
+              <input type="search" placeholder="Search items…" aria-label="Search items" className="sankofa-container-search min-h-10 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 text-xs text-white" />
+              <button type="button" className="min-h-10 rounded-lg border border-slate-700 px-3 text-xs text-slate-200">Filter</button>
+            </>
+          }
+        >
+          <p className="text-xs text-slate-300">Resize the preview pane to observe automatic container-query reflow with balanced headings and stable scrollbars.</p>
+        </ContainerAdaptiveSurface>
+      );
     case 'drawer':
       return <div>
         <button type="button" className="min-h-11 rounded-lg border border-slate-700 px-3" onClick={() => setIsModalOpen(true)}>Open drawer</button>

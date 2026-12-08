@@ -1,3 +1,5 @@
+@import './library/native/native-primitives.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,25 +8,6 @@
   body {
     @apply font-sans antialiased bg-slate-950 text-slate-100;
   }
-}
-
-/* Custom scrollbar for modern developer feel */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #090d16;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
 }
 
 /* Shimmer / Skeleton */
