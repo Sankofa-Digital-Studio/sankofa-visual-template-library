@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27",
+  "generatedAt": "2026-12-08",
   "policy": "Source applications remain unchanged. Imported components are normalized to React 19 and Tailwind conventions.",
   "entries": [
     { "id": "button", "sourceProject": "phekong-commerce-platform", "sourcePath": "src/components/ui/Button.tsx", "adaptation": "Removed project CSS and converted variants to library Tailwind tokens." },
@@ -34,7 +34,10 @@
     { "id": "filter-toolbar", "sourceProject": "senatla-ops-internal-automation-solution", "sourcePath": "src/app/components/erp/erp-filter-toolbar.component.ts", "adaptation": "Ported Angular signal-based ERP filter toolbar to React 19 with controlled/uncontrolled search, category filter, and reset control." },
     { "id": "grouped-tab-nav", "sourceProject": "senatla-ops-internal-automation-solution", "sourcePath": "src/app/components/ui-tab-nav.component.ts", "adaptation": "Ported Angular grouped workspace tab navigation to React 19 with aria-current page markers and keyboard arrow support." },
     { "id": "progress-bar", "sourceProject": "sankofa-water-pwa", "sourcePath": "components/ui/progress-bar.tsx", "adaptation": "Normalized TypeScript linear progress bar to React 19 JSX with clamped aria-valuenow bounds, tone presets, and accessible label association." },
-    { "id": "sparkline", "sourceProject": "sankofa-water-pwa", "sourcePath": "components/ui/sparkline.tsx", "adaptation": "Normalized TypeScript SVG sparkline to React 19 JSX with responsive viewBox scaling, auto bounds, and non-finite value filtering." }
+    { "id": "sparkline", "sourceProject": "sankofa-water-pwa", "sourcePath": "components/ui/sparkline.tsx", "adaptation": "Normalized TypeScript SVG sparkline to React 19 JSX with responsive viewBox scaling, auto bounds, and non-finite value filtering." },
+    { "id": "native-prompt-dialog", "sourceProject": "prismview", "sourcePath": "src/nativeDialogs.js + index.html#appPromptDialog", "adaptation": "Promoted zero-dependency native <dialog closedby=\"any\"> + <form method=\"dialog\"> confirm/prompt controller (with closedby & commandfor fallbacks) to src/library/native/nativeDialogs.js and wrapped as React 19 NativePromptDialog with @starting-style top-layer transitions." },
+    { "id": "blocking-busy-overlay", "sourceProject": "prismview", "sourcePath": "src/app.js#busyOverlay + styles/layout.css#.busy-overlay", "adaptation": "Extracted rAF-safe nextPaint(60ms) guard and ref-counted inert shell locking to src/library/native/overlayInert.js and wrapped as React 19 BlockingBusyOverlay." },
+    { "id": "container-adaptive-surface", "sourceProject": "prismview", "sourcePath": "styles/layout.css#.home-wrap,.gallery-toolbar", "adaptation": "Generalized CSS container-type: inline-size + @container card/toolbar layout, text-wrap: balance/pretty, and scrollbar-gutter: stable into src/library/native/native-primitives.css and React 19 ContainerAdaptiveSurface." }
   ],
   "duplicates": [
     { "behavior": "Safety and commercial component variants", "projects": ["Umkhuseli_The_Protector", "Umk_Commercial", "Umk_Commercial_Lib-"], "decision": "Excluded from the UI set because the variants contain domain-specific safety, service, and app-state logic." }
@@ -43,6 +46,7 @@
     { "repository": "sankofa-digital-za", "classification": "brand-and-editorial-baseline", "decision": "Extracted delivery pipeline, capability matrix, principles audit, and direct qualified contact patterns." },
     { "repository": "sankofa-computelab", "classification": "edtech-and-learning-baseline", "decision": "Extracted coverage progress gauge, weighted coursework planner, calibrated diagnostic, and repair studio patterns." },
     { "repository": "senatla-ops-internal-automation-solution", "classification": "workflow-and-backend-baseline", "decision": "Extracted workspace action strip, high-density metric summary strip, interactive ERP stat card, filter toolbar, and grouped tab navigation patterns." },
-    { "repository": "sankofa-water-pwa", "classification": "telemetry-and-civic-baseline", "decision": "Extracted linear progress bar and SVG sparkline trend primitives." }
+    { "repository": "sankofa-water-pwa", "classification": "telemetry-and-civic-baseline", "decision": "Extracted linear progress bar and SVG sparkline trend primitives." },
+    { "repository": "prismview", "classification": "zero-dependency-native-web-baseline", "decision": "Promoted Modern Web Guidance native primitives (native <dialog> prompt/confirm controller, closedby/commandfor fallbacks, rAF-safe inert blocking loader, @starting-style top-layer CSS, standard scrollbars, and @container adaptive surfaces) into src/library/native/ and React 19 wrappers on feat/native-web-primitives before syncing back downstream into PrismView." }
   ]
 }
