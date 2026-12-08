@@ -1,0 +1,159 @@
+/*
+ * Sankofa Digital — Native Web-Platform CSS Primitives
+ * Baseline-aligned styles for top-layer <dialog> animations, standard scrollbars,
+ * container-queried adaptive surfaces, balanced typography, and scrollbar stability.
+ */
+
+:root {
+  --sankofa-scrollbar-thumb: rgba(148, 163, 184, 0.52);
+  --sankofa-scrollbar-thumb-hover: rgba(203, 213, 225, 0.74);
+  --sankofa-scrollbar-track: #090d16;
+  --sankofa-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Standard scrollbars with WCAG 1.4.11 >= 3:1 thumb contrast & gated WebKit fallback */
+* {
+  scrollbar-color: var(--sankofa-scrollbar-thumb) var(--sankofa-scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--sankofa-scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--sankofa-scrollbar-thumb);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--sankofa-scrollbar-thumb-hover);
+  }
+}
+
+/* Prevent horizontal CLS when scrollbars toggle */
+.sankofa-scroll-stable {
+  scrollbar-gutter: stable;
+}
+
+/* Targeted typographic wrapping (never applied globally) */
+.sankofa-heading-balance {
+  text-wrap: balance;
+}
+
+.sankofa-copy-pretty {
+  text-wrap: pretty;
+}
+
+/* Native <dialog> top-layer entry/exit animation (@starting-style + allow-discrete) */
+dialog.sankofa-native-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: var(--sankofa-ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sankofa-native-dialog {
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+dialog.sankofa-native-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.sankofa-native-dialog[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sankofa-native-dialog[open] {
+    transform: translateY(0) scale(1);
+  }
+  @starting-style {
+    dialog.sankofa-native-dialog[open] {
+      transform: translateY(8px) scale(0.97);
+    }
+  }
+}
+
+dialog.sankofa-native-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.sankofa-native-dialog::backdrop {
+  background-color: rgba(2, 6, 23, 0);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: var(--sankofa-ease-out);
+  transition-behavior: allow-discrete;
+}
+
+dialog.sankofa-native-dialog[open]::backdrop {
+  background-color: rgba(2, 6, 23, 0.72);
+}
+
+@starting-style {
+  dialog.sankofa-native-dialog[open]::backdrop {
+    background-color: rgba(2, 6, 23, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.sankofa-native-dialog,
+  dialog.sankofa-native-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Container-queried self-adapting card & toolbar surfaces */
+.sankofa-container-surface {
+  container-type: inline-size;
+}
+
+.sankofa-container-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sankofa-container-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@container (min-width: 480px) {
+  .sankofa-container-card-split {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@container (max-width: 480px) {
+  .sankofa-container-toolbar .sankofa-container-search {
+    flex: 1 1 100%;
+    order: -1;
+  }
+  .sankofa-container-actions > * {
+    flex: 1 1 100%;
+  }
+}

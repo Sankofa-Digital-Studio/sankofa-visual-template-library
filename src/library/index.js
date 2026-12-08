@@ -7,5 +7,6 @@ export * from './forms';
 export * from './commerce';
 export * from './feedback';
 export * from './operations';
+export * from './native';
 export { OfflineSaveButton } from './offline/OfflineSaveButton';
 export { createOfflineOutbox } from './offline/outbox.js';

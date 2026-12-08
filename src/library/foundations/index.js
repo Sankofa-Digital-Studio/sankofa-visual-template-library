@@ -4,3 +4,5 @@ export { default as FeatureCard } from './FeatureCard';
 export { CapabilityGrid } from './CapabilityGrid';
 export { Drawer } from './Drawer';
 export { ProgressBar } from './ProgressBar';
+export { NativePromptDialog } from './NativePromptDialog';
+export { ContainerAdaptiveSurface } from './ContainerAdaptiveSurface';

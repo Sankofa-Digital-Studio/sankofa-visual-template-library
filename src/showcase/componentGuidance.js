@@ -58,6 +58,9 @@ export const componentChecks = {
   'grouped-tab-nav': 'Permit horizontal scrolling for grouped sections and maintain visible focus and current-page indicators.',
   'progress-bar': 'Keep label and percentage readable at narrow widths and expose clamped progressbar ARIA attributes.',
   sparkline: 'Provide a descriptive aria-label and scale smoothly inside compact metric cards without overflowing.',
+  'native-prompt-dialog': 'Use native <dialog> + <form method="dialog"> for IME-safe submission, clear returnValue on close, and focus Cancel on destructive prompts.',
+  'blocking-busy-overlay': 'Toggle inert on the underlying app shell while busy and pair rAF paint yields with a 60ms timeout fallback for throttled mobile tabs.',
+  'container-adaptive-surface': 'Verify card headers and toolbar controls reflow cleanly by container inline-size without horizontal overflow.',
 };
 
 const networkPreviews = new Set([
