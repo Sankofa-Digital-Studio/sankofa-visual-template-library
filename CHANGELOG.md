@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.0] - 2026-12-08
+
+### Added & Hardened
+
+- Generate the component inventory and supported package exports from the registry. Add a self-contained ESM package build, stylesheet, and downstream import verification.
+
 ## Unreleased
 
 - Added the Sankofa platform package boundaries, Supabase foundation migration, reusable CI workflows, public/member documentation, and dry-run project generator.
