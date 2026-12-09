@@ -120,6 +120,15 @@ Open **Documentation → Mobile navigation and offline use** in the showcase for
 
 Run `npm run build` and `npm run preview` to exercise offline saving. The worker is registered only in production builds. For verification, run `npm test`, then install Chromium with `npx playwright-core install chromium` and run `npm run test:browser` against the built output. Set `CHROMIUM_PATH` to use an existing Chromium binary.
 
+### PWA & Vercel Production Setup
+
+- **Live Production URL**: [https://sankofa-visual-template-library.vercel.app](https://sankofa-visual-template-library.vercel.app)
+- **Downstream Website Integration**: Consumed directly by **Sankofa Digital ZA** (`https://sankofa-digital-za.vercel.app/design-system.html`) via `@sankofa/ui`, with component deep-links back to `/?component=<id>`.
+- **Installable Manifest & Icon Pack**: [public/manifest.webmanifest](public/manifest.webmanifest) with explicit `"any"` (`72`–`512`) and `"maskable"` (`192`, `512`) icons under `public/icons/`, `favicon.ico`, and `apple-touch-icon.png`.
+- **Offline Fallback & Cache Boundaries**: [public/offline.html](public/offline.html) paired with [scripts/showcase-worker.js](scripts/showcase-worker.js) (`supabase.co` and `/api/` requests bypassed; updated workers wait safely so saved offline copies remain intact).
+- **Vercel Security & Headers**: [vercel.json](vercel.json) enforces `Cache-Control: no-cache, no-store, must-revalidate` and `Service-Worker-Allowed: /` on `/service-worker.js`, `application/manifest+json` on `/manifest.webmanifest`, direct `200 OK` delivery for `/offline.html` and `/docs/*.html`, and full Edge Security Headers (`CSP`, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `COOP`, `Permissions-Policy`).
+- **Environment Template**: See [.env.example](.env.example) for optional Member Portal Supabase keys (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`).
+
 ---
 
 ## Native Web-Platform Primitives (62-Component Registry)
