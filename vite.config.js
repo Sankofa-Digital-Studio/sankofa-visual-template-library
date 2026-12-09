@@ -10,7 +10,11 @@ function showcaseWorker() {
     async generateBundle(_, bundle) {
       const worker = await readFile(new URL('./scripts/showcase-worker.js', import.meta.url), 'utf8');
       const publicPaths = [
-        'manifest.webmanifest', 'sankofa-icon-192.png', 'sankofa-icon-512.png', 'sankofa-digital-hero.webp',
+        'manifest.webmanifest', 'offline.html', 'favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png',
+        'apple-touch-icon.png', 'sankofa-icon-192.png', 'sankofa-icon-512.png',
+        'icons/icon-192x192.png', 'icons/icon-512x512.png',
+        'icons/icon-192x192-maskable.png', 'icons/icon-512x512-maskable.png',
+        'sankofa-digital-hero.webp',
         'docs/introduction.html', 'docs/installation.html', 'docs/security-boundaries.html',
       ];
       const paths = [...new Set([...Object.keys(bundle), 'index.html', ...publicPaths])].sort();
