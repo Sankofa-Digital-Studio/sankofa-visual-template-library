@@ -1,3 +1,7 @@
+## Reference status
+
+Added a responsive reference status strip with accessible actions for draft review.
+
 # Changelog
 
 ## [1.0.0] - 2026-12-08

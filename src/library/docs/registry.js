@@ -7,6 +7,22 @@ import { IMPORTED_COMPONENT_DESCRIPTORS } from './importedRegistry.js';
  */
 
 const RAW_COMPONENT_REGISTRY = [
+  {
+    id: 'reference-status', name: 'Reference Status', category: 'Operations & Feedback',
+    exportName: 'ReferenceStatus',
+    sourcePath: 'src/library/feedback/ReferenceStatus.jsx',
+    tagline: 'Show the current review decision and offer a draft action.',
+    responsiveBehavior: 'Actions stack at 32rem and stay out of print.',
+    accessibility: 'A named section contains a polite live status and native actions.',
+    props: [
+      { name: 'status', type: 'string', description: 'Current status from the host.' },
+      { name: 'description', type: 'string', description: 'Next step for the reviewer.' },
+      { name: 'actions', type: 'ReactNode', description: 'Buttons or links.' },
+      { name: 'label', type: 'string', description: 'Accessible name of the section.' },
+    ],
+    exportCode: "import { ReferenceStatus } from './library';",
+    mainJsxCode: '<ReferenceStatus status="Draft" actions={<a href="#draft">View draft</a>} />',
+  },
   ...IMPORTED_COMPONENT_DESCRIPTORS,
   ...[
     {

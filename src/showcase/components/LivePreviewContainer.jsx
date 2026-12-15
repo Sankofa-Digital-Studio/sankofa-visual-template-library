@@ -18,6 +18,7 @@ import {
   ReviewsPage,
   useScrollLock,
   ResponsiveNavigation,
+  ReferenceStatus,
   OfflineSaveButton,
   OfflineSyncStatus,
   Drawer,
@@ -179,6 +180,9 @@ export const LivePreviewContainer = ({ componentId }) => {
     case 'responsive-navigation':
       return <ResponsiveNavigation inline links={[{ href: '#example-overview', label: 'Overview' }, { href: '#example-components', label: 'Components' }]}
         activeHref={previewLink} onNavigate={(event, href) => { event.preventDefault(); setPreviewLink(href); }} />;
+    case 'reference-status':
+      return <ReferenceStatus status="Draft for review" description="The reviewer can confirm outstanding details."
+        actions={<button type="button" onClick={() => window.print()}>Print preview</button>} />;
     case 'offline-save-button':
       return <OfflineSaveButton saved={previewSaved} onToggle={() => setPreviewSaved(!previewSaved)} />;
     case 'offline-sync-status':
