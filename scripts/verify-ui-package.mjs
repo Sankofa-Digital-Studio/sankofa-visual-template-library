@@ -60,3 +60,22 @@ try {
 } finally {
   await rm(temp, { recursive: true, force: true });
 }
+
+// Temporary PR diagnostic: resolve patched versions in an isolated lockfile.
+{
+  const tempLock = await mkdtemp(join(tmpdir(), 'consent-audit-'));
+  try {
+    const { readFile } = await import('node:fs/promises');
+    await mkdir(join(tempLock, 'packages/ui'), { recursive: true });
+    for (const path of ['package.json', 'package-lock.json', 'packages/ui/package.json'])
+      await copyFile(path, join(tempLock, path));
+    execFileSync(process.execPath, [process.env.npm_execpath, 'update', 'vite', 'semver',
+      '--ignore-scripts', '--package-lock-only', '--no-audit', '--no-fund'], { cwd: tempLock });
+    const next = JSON.parse(await readFile(join(tempLock, 'package-lock.json'), 'utf8')).packages;
+    const before = JSON.parse(await readFile('package-lock.json', 'utf8')).packages;
+    for (const key of Object.keys(next))
+      if (before[key]?.version !== next[key].version) console.log('Updated package ' + JSON.stringify([key, next[key]]));
+  } finally {
+    await rm(tempLock, { recursive: true, force: true });
+  }
+}
