@@ -78,6 +78,7 @@ export const LivePreviewContainer = ({ componentId }) => {
   useScrollLock(isScrollLocked);
 
   const importedPreviewIds = [
+    'topic-browser',
     'button',
     'card',
     'feature-card',
