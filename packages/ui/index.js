@@ -12,6 +12,7 @@ export {
   CommandPalette,
   CommerceRouteHero,
   ComplianceDisclaimer,
+  ConsentManager,
   Container,
   ContainerAdaptiveSurface,
   CourseworkMarksPlanner,

@@ -2,6 +2,7 @@ export * from './components';
 export * from './navigation';
 export * from './learning';
 export * from './legal';
+export { ConsentManager } from './consent/ConsentManager';
 export * from './foundations';
 // Both the legacy components barrel and the foundations barrel expose these names.
 export { Button, Card, FeatureCard } from './foundations';
