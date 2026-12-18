@@ -16,7 +16,7 @@ The **Sankofa Visual Template Library** provides a growing registry of productio
 ## Component inventory
 
 <!-- BEGIN GENERATED INVENTORY -->
-The registry has **62 entries**. **60** have supported imports from `@sankofa/ui`.
+The registry has **63 entries**. **61** have supported imports from `@sankofa/ui`.
 
 | Registry entry | Category | Package API or internal status |
 | --- | --- | --- |
@@ -53,6 +53,7 @@ The registry has **62 entries**. **60** have supported imports from `@sankofa/ui
 | Learner Progress Ribbon | Learning & Interaction | `LearnerProgressRibbon` |
 | Repair Studio Card | Learning & Interaction | `RepairStudioCard` |
 | Single Open Accordion | Learning & Interaction | `SingleOpenAccordion` |
+| Topic Browser | Learning & Interaction | `TopicBrowser` |
 | Breadcrumbs Navigation | Navigation | `Breadcrumbs` |
 | Application Shell | Navigation & Shell | `ApplicationShell` |
 | Command Palette | Navigation & Shell | `CommandPalette` |

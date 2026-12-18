@@ -36,6 +36,7 @@ export { ProductDetail } from '../commerce/ProductDetail';
 export { ApprovedImage } from '../commerce/ApprovedImage';
 export { CapabilityDisclosure } from '../learning/CapabilityDisclosure';
 export { ExpandableSection } from '../learning/ExpandableSection';
+export { TopicBrowser } from '../learning/TopicBrowser';
 export { SingleOpenAccordion } from '../learning/SingleOpenAccordion';
 export { LearnerProgressRibbon } from '../learning/LearnerProgressRibbon';
 export { CoverageProgressCard } from '../learning/CoverageProgressCard';

@@ -10,6 +10,7 @@ import {
   ProductDetail,
   ApprovedImage,
   ExpandableSection,
+  TopicBrowser,
   SingleOpenAccordion,
   LearnerProgressRibbon,
   DataTableShell,
@@ -40,6 +41,7 @@ import {
 const products = [{ id: 'one', name: 'Sunflower Creamed Honey', category: 'Commerce', price: 'R120', description: 'A reusable product detail example.', stock: 4 }];
 
 export default function ImportedComponentPreview({ componentId }) {
+  const [selectedLesson, setSelectedLesson] = useState("");
   const [openItemId, setOpenItemId] = useState('one');
   const [activeNavTab, setActiveNavTab] = useState('overview');
   const [filterState, setFilterState] = useState({ search: '', selectedFilter: '' });
@@ -106,6 +108,8 @@ export default function ImportedComponentPreview({ componentId }) {
       );
     case 'expandable-section':
       return <ExpandableSection title="Expandable content" description="Native disclosure with a configurable initial state." defaultOpen>Children render only while the section is open.</ExpandableSection>;
+    case 'topic-browser':
+      return <><TopicBrowser groups={[{id:'digital',label:'Digital skills',items:['Typing','Shortcuts','Documents','Spreadsheets','Presentations'].map(title => ({id:title,title,description:'Open lesson'}))},{id:'office',label:'Office skills',items:[{id:'files',title:'Filing'}]}]} onSelect={item => setSelectedLesson(item.title)} /><p role="status">{selectedLesson && "Selected lesson: " + selectedLesson}</p></>;
     case 'single-open-accordion':
       return <SingleOpenAccordion openItemId={openItemId} onOpenItemChange={setOpenItemId} items={[{ id: 'one', label: 'First item', content: 'Only one panel is open at a time.' }, { id: 'two', label: 'Second item', content: 'Controlled state makes this easy to integrate with external routing or analytics.' }]} />;
     case 'learner-progress-ribbon':
