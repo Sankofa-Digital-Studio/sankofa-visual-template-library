@@ -5,4 +5,5 @@ export { DiagnosticAssessmentCard, getDiagnosticActionLabel } from './Diagnostic
 export { ExpandableSection } from './ExpandableSection';
 export { LearnerProgressRibbon } from './LearnerProgressRibbon';
 export { RepairStudioCard, buildRepairSummary } from './RepairStudioCard';
+export { TopicBrowser } from './TopicBrowser';
 export { SingleOpenAccordion } from './SingleOpenAccordion';
