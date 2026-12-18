@@ -36,6 +36,7 @@ export const componentChecks = {
   'reviews-page': 'Keep controls and feedback visible. The host handles review submission.',
   'use-scroll-lock': 'Lock the document while overlays are open and restore the previous body styles on final close.',
   'application-shell': 'Use accessible route links and a focusable main landmark. Reserve safe-area space on mobile.',
+  'consent-manager': 'Check wrapping at 320px and keyboard focus on return. Block new grants offline and retain local withdrawals until synchronised.',
   drawer: 'Keep the body independently scrollable and keep footer actions visible at short viewport heights.',
   'responsive-navigation': 'Use the same real links for a mobile bottom bar and a wide-screen navigation rail.',
   'offline-save-button': 'Show saved status only after local storage succeeds and give users a way to remove their copy.',

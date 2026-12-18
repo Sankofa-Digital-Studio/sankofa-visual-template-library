@@ -68,6 +68,24 @@ try {
     await page.goto(origin + '/?component=' + id);
     await page.getByRole('heading', { name: 'Interactive Playground' }).waitFor();
     await page.getByRole('status', { name: '' }).filter({ hasText: 'Loading preview…' }).waitFor({ state: 'hidden' });
+    if (id === 'consent-manager') {
+      const manage = page.getByRole('button', { name: 'Manage preferences', exact: true });
+      await manage.click();
+      const dialog = page.getByRole('dialog', { name: 'Your privacy preferences' });
+      const analytics = dialog.getByRole('checkbox', { name: /Usage analytics/ });
+      assert.equal(await analytics.isChecked(), false);
+      await analytics.check();
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({ state: 'hidden' });
+      await manage.click();
+      assert.equal(await analytics.isChecked(), false);
+      await analytics.check();
+      await dialog.getByRole('button', { name: 'Save preferences' }).click();
+      await page.getByText('Demo only · custom', { exact: true }).waitFor();
+      await manage.click();
+      await dialog.getByRole('button', { name: 'Withdraw optional consent' }).click();
+      await page.getByText('Demo only · withdrawn', { exact: true }).waitFor();
+    }
     const width = await page.evaluate(() => ({ body: document.documentElement.scrollWidth, viewport: innerWidth }));
     assert.ok(width.body <= width.viewport + 1, `${id} overflows the mobile viewport (${width.body} > ${width.viewport})`);
   }
