@@ -18,6 +18,7 @@ import {
   ReviewsPage,
   useScrollLock,
   ResponsiveNavigation,
+  ReferenceStatus,
   OfflineSaveButton,
   OfflineSyncStatus,
   Drawer,
@@ -28,6 +29,31 @@ import {
 } from '../../library/components';
 import { Play, Sparkles, Image, Bell, Layers, CheckCircle } from 'lucide-react';
 import ImportedComponentPreview from './ImportedComponentPreview';
+
+import { ConsentManager } from '../../library/consent/ConsentManager';
+
+function ConsentPreview() {
+  const [value, setValue] = useState(null);
+  const [variant, setVariant] = useState('banner');
+  const [offline, setOffline] = useState(false);
+  return <div className="w-full space-y-4 text-slate-100">
+    <div className="flex flex-wrap items-center gap-4">
+      <label>Presentation <select className="bg-slate-900" value={variant} onChange={e => setVariant(e.target.value)}>
+        {['banner', 'inline', 'modal', 'drawer'].map(v => <option key={v}>{v}</option>)}
+      </select></label>
+      <label><input type="checkbox" checked={offline} onChange={e => setOffline(e.target.checked)} /> Offline</label>
+      <button type="button" className="underline" onClick={() => setValue(null)}>Reset choices</button>
+    </div>
+    <ConsentManager key={value ? 'known' : 'new'} projectId="preview" projectName="Studio" policyVersion="1"
+      variant={variant} offline={offline} value={value} onDecision={setValue}
+      categories={[
+        { id: 'core', label: 'Essential functionality', required: true, description: 'Keep your session active.' },
+        { id: 'analytics', label: 'Usage analytics', description: 'Count visits to improve the site.' },
+        { id: 'personalisation', label: 'Personalisation', description: 'Remember display preferences.' },
+      ]} />
+    <p role="status">Demo only · {value?.decision ?? 'No decision'}</p>
+  </div>;
+}
 
 export const LivePreviewContainer = ({ componentId }) => {
   // Demo states
@@ -160,6 +186,7 @@ export const LivePreviewContainer = ({ componentId }) => {
           <p className="text-xs text-slate-300">Resize the preview pane to observe automatic container-query reflow with balanced headings and stable scrollbars.</p>
         </ContainerAdaptiveSurface>
       );
+    case 'consent-manager': return <ConsentPreview />;
     case 'drawer':
       return <div>
         <button type="button" className="min-h-11 rounded-lg border border-slate-700 px-3" onClick={() => setIsModalOpen(true)}>Open drawer</button>
@@ -179,6 +206,9 @@ export const LivePreviewContainer = ({ componentId }) => {
     case 'responsive-navigation':
       return <ResponsiveNavigation inline links={[{ href: '#example-overview', label: 'Overview' }, { href: '#example-components', label: 'Components' }]}
         activeHref={previewLink} onNavigate={(event, href) => { event.preventDefault(); setPreviewLink(href); }} />;
+    case 'reference-status':
+      return <ReferenceStatus status="Draft for review" description="The reviewer can confirm outstanding details."
+        actions={<button type="button" onClick={() => window.print()}>Print preview</button>} />;
     case 'offline-save-button':
       return <OfflineSaveButton saved={previewSaved} onToggle={() => setPreviewSaved(!previewSaved)} />;
     case 'offline-sync-status':

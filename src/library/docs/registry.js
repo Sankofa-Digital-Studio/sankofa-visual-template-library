@@ -7,6 +7,22 @@ import { IMPORTED_COMPONENT_DESCRIPTORS } from './importedRegistry.js';
  */
 
 const RAW_COMPONENT_REGISTRY = [
+  {
+    id: 'reference-status', name: 'Reference Status', category: 'Operations & Feedback',
+    exportName: 'ReferenceStatus',
+    sourcePath: 'src/library/feedback/ReferenceStatus.jsx',
+    tagline: 'Show the current review decision and offer a draft action.',
+    responsiveBehavior: 'Actions stack at 32rem and stay out of print.',
+    accessibility: 'A named section contains a polite live status and native actions.',
+    props: [
+      { name: 'status', type: 'string', description: 'Current status from the host.' },
+      { name: 'description', type: 'string', description: 'Next step for the reviewer.' },
+      { name: 'actions', type: 'ReactNode', description: 'Buttons or links.' },
+      { name: 'label', type: 'string', description: 'Accessible name of the section.' },
+    ],
+    exportCode: "import { ReferenceStatus } from './library';",
+    mainJsxCode: '<ReferenceStatus status="Draft" actions={<a href="#draft">View draft</a>} />',
+  },
   ...IMPORTED_COMPONENT_DESCRIPTORS,
   ...[
     {
@@ -138,6 +154,26 @@ const RAW_COMPONENT_REGISTRY = [
     testPath: entry.testPath || 'src/library/__tests__/mobile-offline.test.jsx',
   })),
 
+  {
+    id: 'consent-manager', name: 'Consent Manager', category: 'Compliance & Legal',
+    exportName: 'ConsentManager', sourcePath: 'src/library/consent/ConsentManager.jsx',
+    tagline: 'Offer optional choices and let people revisit them.',
+    explanation: 'The application supplies confirmed choices and enforces them. Optional features start off.',
+    usage: 'Supply a stable project ID, version, purpose list and async save handler. Import package styles once.',
+    useCases: ['Studio analytics', 'Optional personalisation'],
+    previewControls: ['Presentation', 'Offline', 'Reset'],
+    props: [
+      { name: 'projectId', type: 'string', required: true, description: 'Stable consumer identifier.' },
+      { name: 'policyVersion', type: 'string', required: true, description: 'Change when purposes change.' },
+      { name: 'categories', type: 'array', required: true, description: 'Unique IDs, labels and descriptions.' },
+      { name: 'value', type: 'object', description: 'Last confirmed record.' },
+      { name: 'variant', type: 'string', default: 'banner', description: 'banner, inline, modal or drawer' },
+      { name: 'onDecision', type: 'function', required: true, description: 'Persist and update value. Reject on failure.' },
+    ],
+    exportCode: "import { ConsentManager } from '@sankofa/ui';",
+    mainJsxCode: '<ConsentManager projectId="studio" policyVersion="1" categories={purposes} value={record} onDecision={save} />',
+    knownLimitations: 'The host must gate services, store decisions and handle revocation.',
+  },
   {
     id: 'legal-policy-kit',
     publicExports: ['LegalPolicyPage', 'LegalFooterLinks', 'PolicyDocumentIndex', 'ComplianceDisclaimer', 'PolicyCustomizer'],

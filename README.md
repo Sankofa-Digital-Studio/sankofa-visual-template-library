@@ -25,6 +25,7 @@ The registry has **63 entries**. **61** have supported imports from `@sankofa/ui
 | Approved Image | Commerce & Content | `ApprovedImage` |
 | Commerce Route Hero | Commerce & Content | `CommerceRouteHero` |
 | Product Detail | Commerce & Content | `ProductDetail` |
+| Consent Manager | Compliance & Legal | `ConsentManager` |
 | Principles Matrix | Compliance & Legal | `PrinciplesMatrix` |
 | South African Legal Policy Kit | Compliance & Legal | `LegalPolicyPage`, `LegalFooterLinks`, `PolicyDocumentIndex`, `ComplianceDisclaimer`, `PolicyCustomizer` |
 | Featured Reviews Carousel/Grid | Data & Proof | `FeaturedReviews` |
@@ -71,6 +72,7 @@ The registry has **63 entries**. **61** have supported imports from `@sankofa/ui
 | Offline Save Button | Operations & Feedback | `OfflineSaveButton` |
 | Offline Sync Status | Operations & Feedback | `OfflineSyncStatus` |
 | Operational Metric Strip | Operations & Feedback | `OperationalMetricStrip` |
+| Reference Status | Operations & Feedback | `ReferenceStatus` |
 | Sparkline | Operations & Feedback | `Sparkline` |
 | Status Badge | Operations & Feedback | `StatusBadge` |
 | Workflow Cards | Operations & Feedback | `WorkflowCards` |
@@ -132,7 +134,9 @@ Run `npm run build` and `npm run preview` to exercise offline saving. The worker
 
 ---
 
-## Native Web-Platform Primitives (62-Component Registry)
+See [Consent Manager and Studio setup](docs/consent.md) for permission handling and consumer verification.
+
+## Native Web-Platform Primitives (63-Component Registry)
 
 Framework-agnostic, zero-dependency primitives promoted from downstream Sankofa projects (including `prismview`) live under `src/library/native/` alongside their React 19 showcase wrappers:
 
