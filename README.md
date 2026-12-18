@@ -16,7 +16,7 @@ The **Sankofa Visual Template Library** provides a growing registry of productio
 ## Component inventory
 
 <!-- BEGIN GENERATED INVENTORY -->
-The registry has **63 entries**. **61** have supported imports from `@sankofa/ui`.
+The registry has **65 entries**. **63** have supported imports from `@sankofa/ui`.
 
 | Registry entry | Category | Package API or internal status |
 | --- | --- | --- |
