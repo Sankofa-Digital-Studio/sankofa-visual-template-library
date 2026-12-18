@@ -11,5 +11,6 @@ export * from './commerce';
 export * from './feedback';
 export * from './operations';
 export * from './native';
+export { ReferenceStatus } from './feedback/ReferenceStatus';
 export { OfflineSaveButton } from './offline/OfflineSaveButton';
 export { createOfflineOutbox } from './offline/outbox.js';

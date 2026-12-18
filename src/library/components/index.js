@@ -69,3 +69,4 @@ export { Drawer } from "../foundations/Drawer";
 export { NativePromptDialog } from '../foundations/NativePromptDialog';
 export { ContainerAdaptiveSurface } from '../foundations/ContainerAdaptiveSurface';
 export { BlockingBusyOverlay } from '../feedback/BlockingBusyOverlay';
+export { ReferenceStatus } from '../feedback/ReferenceStatus';

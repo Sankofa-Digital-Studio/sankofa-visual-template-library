@@ -71,6 +71,7 @@ The registry has **63 entries**. **61** have supported imports from `@sankofa/ui
 | Offline Save Button | Operations & Feedback | `OfflineSaveButton` |
 | Offline Sync Status | Operations & Feedback | `OfflineSyncStatus` |
 | Operational Metric Strip | Operations & Feedback | `OperationalMetricStrip` |
+| Reference Status | Operations & Feedback | `ReferenceStatus` |
 | Sparkline | Operations & Feedback | `Sparkline` |
 | Status Badge | Operations & Feedback | `StatusBadge` |
 | Workflow Cards | Operations & Feedback | `WorkflowCards` |

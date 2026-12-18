@@ -39,6 +39,7 @@ export const componentChecks = {
   'consent-manager': 'Check wrapping at 320px and keyboard focus on return. Block new grants offline and retain local withdrawals until synchronised.',
   drawer: 'Keep the body independently scrollable and keep footer actions visible at short viewport heights.',
   'responsive-navigation': 'Use the same real links for a mobile bottom bar and a wide-screen navigation rail.',
+  'reference-status': 'Stack actions on mobile. Offline, offer a local draft and only announce verified decisions.',
   'offline-save-button': 'Show saved status only after local storage succeeds and give users a way to remove their copy.',
   'offline-sync-status': 'Present queued and acknowledged operations as distinct states. Expose a retry when the host supports it.',
   'delivery-process-flow': 'Preserve step sequence readability at narrow viewports and support keyboard traversal across stages.',
