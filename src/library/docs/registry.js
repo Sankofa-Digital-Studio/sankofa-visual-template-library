@@ -139,6 +139,26 @@ const RAW_COMPONENT_REGISTRY = [
   })),
 
   {
+    id: 'consent-manager', name: 'Consent Manager', category: 'Compliance & Legal',
+    exportName: 'ConsentManager', sourcePath: 'src/library/consent/ConsentManager.jsx',
+    tagline: 'Offer optional choices and let people revisit them.',
+    explanation: 'The application supplies confirmed choices and enforces them. Optional features start off.',
+    usage: 'Supply a stable project ID, version, purpose list and async save handler. Import package styles once.',
+    useCases: ['Studio analytics', 'Optional personalisation'],
+    previewControls: ['Presentation', 'Offline', 'Reset'],
+    props: [
+      { name: 'projectId', type: 'string', required: true, description: 'Stable consumer identifier.' },
+      { name: 'policyVersion', type: 'string', required: true, description: 'Change when purposes change.' },
+      { name: 'categories', type: 'array', required: true, description: 'Unique IDs, labels and descriptions.' },
+      { name: 'value', type: 'object', description: 'Last confirmed record.' },
+      { name: 'variant', type: 'string', default: 'banner', description: 'banner, inline, modal or drawer' },
+      { name: 'onDecision', type: 'function', required: true, description: 'Persist and update value. Reject on failure.' },
+    ],
+    exportCode: "import { ConsentManager } from '@sankofa/ui';",
+    mainJsxCode: '<ConsentManager projectId="studio" policyVersion="1" categories={purposes} value={record} onDecision={save} />',
+    knownLimitations: 'The host must gate services, store decisions and handle revocation.',
+  },
+  {
     id: 'legal-policy-kit',
     publicExports: ['LegalPolicyPage', 'LegalFooterLinks', 'PolicyDocumentIndex', 'ComplianceDisclaimer', 'PolicyCustomizer'],
     name: 'South African Legal Policy Kit',

@@ -40,6 +40,10 @@ try {
     assert.deepEqual(Object.keys(ui).sort(), ${JSON.stringify(UI_EXPORT_NAMES)});
     for (const name of Object.keys(ui)) assert.equal(typeof ui[name], 'function', name);
     assert.match(renderToStaticMarkup(createElement(ui.Button, null, 'Package works')), /Package works/);
+    assert.match(renderToStaticMarkup(createElement(ui.ConsentManager, {
+      projectId: 'isolated', policyVersion: '1', variant: 'inline', onDecision: () => {},
+      categories: [{ id: 'analytics', label: 'Optional analytics' }],
+    })), /Optional analytics/);
     assert.throws(() => import.meta.resolve('@sankofa/ui/dist/index.js'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
   `);
   execFileSync(process.execPath, [join(temp, 'verify.mjs')], { stdio: 'inherit' });
