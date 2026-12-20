@@ -9,3 +9,7 @@ Reusable candidates are authentication/session policy, organization roles, audit
 ## Regions
 
 Supabase defaults to `sa-east-1` (São Paulo), the closest supported primary region for South African users. Vercel uses its global CDN for static assets and does not assume Cape Town compute on the Free plan.
+
+## Environment and release identity
+
+The three permanent trunks are dev, preview and main. CI and the hosted release marker (`/release.json`) bind a deployment to a source commit; see [GitHub governance](github-governance.md). Separate Vercel deployments keep development and preview independent of production.

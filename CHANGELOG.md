@@ -10,6 +10,7 @@
 
 ### Changed
 
+- Standardized README, installation and compatibility guidance, community and release documentation, and permanent environment aliases. Added a commit/version marker and guarded tag and branch-cleanup acceptance workflow.
 - Reconciled all active feature and dependency changes with the existing registry (65 entries, 63 publicly importable entries, 78 named exports).
 - Upgraded Supabase, Autoprefixer, jsdom, Playwright and Vite; migrated JSX handling to the Vite 8 transformer and verified the packed consumer.
 - Consolidated mobile consent layout, removed clipped display copy, and aligned compact icon conventions.
@@ -20,7 +21,7 @@
 
 - Generate the component inventory and supported package exports from the registry. Add a self-contained ESM package build, stylesheet, and downstream import verification.
 
-## Unreleased
+## Historical changes prior to v1.0.0
 
 - Added the Sankofa platform package boundaries, Supabase foundation migration, reusable CI workflows, public/member documentation, and dry-run project generator.
 - Added responsive showcase navigation, shareable component links, keyboard detail tabs, and browser scroll restoration.

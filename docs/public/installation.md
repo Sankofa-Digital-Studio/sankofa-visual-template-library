@@ -1,6 +1,6 @@
 # Install and use Sankofa UI
 
-The repository README lists the supported named exports from `@sankofa/ui` and identifies internal templates. Sankofa UI is proprietary. Use requires authorization from Sankofa Digital Studio.
+The repository README lists the supported named exports from `@sankofa/ui` and identifies internal templates. The UI workspace is private and marked UNLICENSED; obtain authorization from Sankofa Digital Studio for use and distribution. The repository has a separate root LICENSE.
 
 The branded recipe and review pages, showcase route surface, and policy-generation internals remain repository features. The package supports the policy UI and configuration validator, as well as the outbox, catalogue and learning helpers listed in its generated entry point. Source modules outside the registry and package entry carry no downstream compatibility guarantee.
 
@@ -11,13 +11,13 @@ From the repository root, run `npm ci`. The workspace package builds during setu
 ## Use a local tarball in another app
 
 - In the library checkout, run `npm pack --workspace @sankofa/ui`.
-- In your React app, run `npm install /path/to/sankofa-ui-0.1.0.tgz` using the path printed by npm.
+- In your React app, run `npm install /path/to/sankofa-ui-0.2.0.tgz` using the path printed by npm.
 - Import named components from `@sankofa/ui` and import `@sankofa/ui/styles.css` once in your client entry.
 - Use `examples/ui-consumer/App.jsx` as a working example with a metric strip, progress indicator, and a callback.
 
 ## Framework and dependency support
 
-The reference consumer uses React 19, React DOM 19, and Vite 7. The package retains the React 18+ peer range and declares React DOM 18+ as a peer. Keep React and React DOM on the same major version. The package is ESM and installs Lucide React as a runtime dependency.
+The reference consumer uses React 19, React DOM 19, and Vite 8. Use Node 24.15+ (24.x) or Node 26+. The package retains the React 18+ peer range and declares React DOM 18+ as a peer. Keep React and React DOM on the same major version. The package is ESM and installs Lucide React as a runtime dependency.
 
 The bundled stylesheet includes Tailwind 3 utilities and the Sankofa tokens with Tailwind Preflight disabled. Your app can use it without Tailwind. The stylesheet includes global utility selectors, so review CSS import order if your app defines utilities with the same names.
 

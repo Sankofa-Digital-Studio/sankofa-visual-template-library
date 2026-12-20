@@ -9,7 +9,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/write-release-marker.mjs",
     "preview": "vite preview",
     "test:legal": "node scripts/test-legal-policy-pack.mjs",
     "test": "vitest run",

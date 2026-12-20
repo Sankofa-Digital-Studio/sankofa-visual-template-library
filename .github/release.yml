@@ -4,8 +4,6 @@ changelog:
       - duplicate
       - invalid
       - wontfix
-    authors:
-      - dependabot
   categories:
     - title: Safety & Security
       labels:

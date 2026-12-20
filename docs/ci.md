@@ -1,5 +1,5 @@
 # CI workflow reference
 
-Reusable workflows live in `.github/workflows`. Callers should invoke quality on pull requests, security on pull requests and main, Supabase checks when database files change, hosted smoke on preview or release candidates, and release only from a protected environment.
+Reusable workflows live in `.github/workflows`. Quality, security, Supabase and mobile regression run on dev, preview, main, and PRs. Reusable workflows retain read-only permissions. The approved release workflow runs the same checks before creating an annotated tag; it never advances shared branches or bypasses protected rules. See [governance](github-governance.md).
 
-All workflows use least-privilege permissions, cancel stale pull-request runs, cache `npm`, and keep heavyweight hosted/native suites off the default path.
+CI and browser checks use scoped read-only permissions. The tag and cleanup jobs alone use repository contents write permissions. Build and dependency code are not run in write-privileged jobs. The release workflow validates exact branch ancestry and waits for the production commit marker before deleting approved, unchanged, reconciled refs.

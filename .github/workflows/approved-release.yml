@@ -1,0 +1,61 @@
+name: Approved release
+on:
+  push:
+    branches: [preview]
+    paths: [.github/release-approval.json]
+permissions:
+  contents: read
+concurrency:
+  group: approved-release
+  cancel-in-progress: false
+jobs:
+  quality:
+    uses: ./.github/workflows/reusable-quality.yml
+  security:
+    uses: ./.github/workflows/reusable-security.yml
+  supabase:
+    uses: ./.github/workflows/reusable-supabase.yml
+  mobile:
+    uses: ./.github/workflows/mobile-browser.yml
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: node scripts/approved-release.mjs validate
+      - run: npm ci
+      - run: npm run test:legal
+      - run: npm run platform:validate
+      - run: npm run docs:build
+  tag:
+    needs: [quality, security, supabase, mobile, metadata]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Create and verify annotated release tag
+        env:
+          APPROVAL_PUSH_BEFORE: ${{ github.event.before }}
+        run: node scripts/approved-release.mjs tag
+  cleanup:
+    needs: tag
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Verify production marker then prune approved refs
+        env:
+          APPROVAL_PUSH_BEFORE: ${{ github.event.before }}
+        run: node scripts/approved-release.mjs prune

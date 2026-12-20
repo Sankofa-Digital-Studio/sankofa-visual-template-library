@@ -12,3 +12,5 @@
    - Use the [Feature Request](.github/ISSUE_TEMPLATE/feature_request.md) template to propose new reusable components or promotions from sibling projects.
 3. **Maintainers**:
    - Engineering & Security: **security@sankofadigital.co.za** / **commercial@sankofadigital.co.za**
+
+Use the [production showcase](https://sankofa-visual-template-library.vercel.app) for released behavior and [preview](https://sankofa-visual-template-library-preview.vercel.app) for UAT. Include the exact commit and device/browser in a [UAT finding](.github/ISSUE_TEMPLATE/uat_finding.yml). Use synthetic data and report vulnerabilities privately according to [SECURITY.md](SECURITY.md).

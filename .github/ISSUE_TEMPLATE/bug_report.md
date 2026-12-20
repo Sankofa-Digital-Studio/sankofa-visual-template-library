@@ -20,3 +20,10 @@ What should happen (including keyboard, touch, or mobile viewport expectations).
 - Browser & OS:
 - Viewport size (e.g., `390x844` mobile / desktop):
 - Branch / commit SHA:
+
+## Evidence and privacy
+- Exact preview/production URL and commit (see `/release.json`):
+- Redacted screenshot or reproducible case (synthetic data only):
+- Accessibility, offline or regression impact:
+
+Never attach credentials or personal data. For vulnerabilities use [SECURITY.md](../../SECURITY.md).

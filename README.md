@@ -1,10 +1,22 @@
 # Sankofa Visual Template Library
 
-An enterprise-grade, standalone React 19 + Tailwind CSS component design system and visual template showcase built for the Sankofa platform ecosystem.
+A reusable React 19 + Tailwind CSS component library and installable visual showcase for Sankofa Digital products.
 
-## 🚀 Overview
+[![Sankofa CI](https://github.com/Sankofa-Digital-Studio/sankofa-visual-template-library/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Sankofa-Digital-Studio/sankofa-visual-template-library/actions/workflows/ci.yml) [![Mobile browser regression](https://github.com/Sankofa-Digital-Studio/sankofa-visual-template-library/actions/workflows/mobile-browser.yml/badge.svg?branch=main)](https://github.com/Sankofa-Digital-Studio/sankofa-visual-template-library/actions/workflows/mobile-browser.yml)
 
-The **Sankofa Visual Template Library** provides a growing registry of production-grade, white-label, highly customizable UI components, layout primitives, and hooks. The showcase count is derived from the component registry rather than hard-coded. Each component is paired with:
+## Environments
+
+| Environment | Purpose | Stable URL |
+| --- | --- | --- |
+| Production (main) | Tagged deliverable | [Production](https://sankofa-visual-template-library.vercel.app) |
+| Preview (preview) | Release candidate and UAT | [Preview](https://sankofa-visual-template-library-preview.vercel.app) |
+| Development (dev) | Integration verification | [Development](https://sankofa-visual-template-library-dev.vercel.app) |
+
+Repository release: **v1.1.0**; UI workspace package: **@sankofa/ui 0.2.0** (private, authorized reuse). See [compatibility](docs/compatibility.md), [release governance](docs/github-governance.md) and [changelog](CHANGELOG.md). Each hosted build exposes its public version and commit at `/release.json`; verify that marker before accepting a release. Preview and development may be protected by Vercel Authentication.
+
+## Overview
+
+The **Sankofa Visual Template Library** provides a growing registry of reusable, white-label, highly customizable UI components, layout primitives, and hooks. The showcase count is derived from the component registry rather than hard-coded. Each component is paired with:
 1. **Interactive Live Previews** (live prop tweaking, state triggers, modal openers, toast dispatches).
 2. **Deep Architectural Explanations** (WAI-ARIA accessibility, layout shift mitigation, mobile bandwidth performance).
 3. **Real-World Use Cases** (E-commerce storefronts, SaaS dashboards, mobile PWAs, and editorial branding).
@@ -94,10 +106,10 @@ The [integration guide](docs/public/installation.md) covers workspace and local 
 
 ---
 
-## 🛠️ Quick Start
+## Quick start
 
 ```bash
-# Install dependencies from the repository root
+# Use Node 24.15+ (24.x LTS) or Node 26+, then install from the repository root
 npm ci
 
 # Start the interactive development server
@@ -146,14 +158,14 @@ Framework-agnostic, zero-dependency primitives promoted from downstream Sankofa 
 
 See [docs/native-web-primitives.md](docs/native-web-primitives.md) and [src/library/docs/provenance.json](src/library/docs/provenance.json) for full API details and the upstream-to-downstream promotion trail.
 
-## Community Standards & Governance
+## Community standards and governance
 
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Branching (`main` / `dev` / `feat/*`), Conventional Commits, quality gates, and component promotion workflow
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Branching (`dev` → `preview` → tagged `main`), Conventional Commits, quality gates, and component promotion workflow
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Contributor Covenant community expectations
 - [SECURITY.md](SECURITY.md) — Vulnerability disclosure process and SLA
 - [SUPPORT.md](SUPPORT.md) — Documentation and issue routing
 - [CHANGELOG.md](CHANGELOG.md) — Release and promotion history
-- [LICENSE](LICENSE) — Apache License 2.0
+- [LICENSE](LICENSE) — repository license; the UI workspace is marked private and UNLICENSED in its package metadata. Review the applicable authorization before redistribution.
 
 ## Shared icon and text conventions
 

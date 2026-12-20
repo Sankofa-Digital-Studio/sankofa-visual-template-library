@@ -17,3 +17,7 @@ Describe the UI pattern or native web primitive to add or promote.
 - [ ] Native web-platform primitives preferred before custom JS (`sankofa-web-guidance-baseline`)
 - [ ] Accessible keyboard + mobile touch behavior (`>= 38px` targets, zero horizontal overflow)
 - [ ] Registered in `registry.js`, `componentGuidance.js`, `provenance.json`, and covered by Vitest
+
+- [ ] Reuse existing semantic icons, accessible names and design tokens; no clamped text or mid-word breaks
+- [ ] Include expected import/export, test, documentation and consumer compatibility criteria
+- [ ] Identify acceptance owner and evidence; use synthetic fixtures only

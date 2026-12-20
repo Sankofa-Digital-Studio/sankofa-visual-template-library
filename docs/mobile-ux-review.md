@@ -13,10 +13,10 @@ Base: main `128d90cf591f62ff0b27063299774be13423ae41`. Review branch: `review/mo
 
 ## Verification record
 
-- Unit and DOM suite, production build, package export check and packed React consumer build are run for this candidate; final outcomes are recorded in the pull request and its CI checks.
-- Local browser execution is blocked: `/usr/bin/chromium` points to a missing binary; Playwright's browser download returns HTTP 403. The existing GitHub mobile-browser workflow runs the expanded production-output suite.
+- The 20 December integrated candidate at `00b971e` passed CI and mobile browser regression on both dev and preview (runs 50630719954, 50630719958, 50630835347, 50630835344). See GitHub Actions for subsequent candidates.
+- The original 5 December local browser blocker is historical. The integrated candidate passed automated Chromium browser checks; physical Android/iOS and Safari/Firefox acceptance remain separate.
 - The browser harness uses Chromium touch emulation at 320 × 740 with reduced motion. It is not physical-device or Safari/Firefox evidence.
-- The main production branch is unchanged. Existing PR #12 (company return link) is separate; this branch does not include or overwrite that work.
+- The original review was isolated. The current integrated candidate includes the reconciled remote branch histories; use the production alias and release marker to verify promotion.
 
 ## Remaining device acceptance
 
