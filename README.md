@@ -16,7 +16,7 @@ The **Sankofa Visual Template Library** provides a growing registry of productio
 ## Component inventory
 
 <!-- BEGIN GENERATED INVENTORY -->
-The registry has **63 entries**. **61** have supported imports from `@sankofa/ui`.
+The registry has **64 entries**. **62** have supported imports from `@sankofa/ui`.
 
 | Registry entry | Category | Package API or internal status |
 | --- | --- | --- |
@@ -135,7 +135,7 @@ Run `npm run build` and `npm run preview` to exercise offline saving. The worker
 
 See [Consent Manager and Studio setup](docs/consent.md) for permission handling and consumer verification.
 
-## Native Web-Platform Primitives (63-Component Registry)
+## Native Web-Platform Primitives (64-Component Registry)
 
 Framework-agnostic, zero-dependency primitives promoted from downstream Sankofa projects (including `prismview`) live under `src/library/native/` alongside their React 19 showcase wrappers:
 
