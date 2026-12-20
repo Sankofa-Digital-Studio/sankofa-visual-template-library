@@ -15,7 +15,7 @@ await build({
   root,
   configFile: false,
   publicDir: false,
-  esbuild: { jsx: 'automatic', loader: 'jsx', include: /src\/library\/.*\.jsx?$/, exclude: [] },
+  oxc: { jsx: { runtime: 'automatic' } },
   build: {
     outDir: fileURLToPath(new URL('dist/', ui)),
     emptyOutDir: true,
@@ -24,13 +24,21 @@ await build({
       formats: ['es'],
       fileName: () => 'index.js',
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: (id) => externals.some((name) => id === name || id.startsWith(name + '/')),
     },
   },
 });
 
-const sharedStyles = await readFile(new URL('../src/library/styles.css', import.meta.url), 'utf8');
+const stylesheet = new URL('../src/library/styles.css', import.meta.url);
+let sharedStyles = await readFile(stylesheet, 'utf8');
+// Inline the library's local CSS imports before Tailwind emits its rules. The packed
+// package intentionally ships only dist/index.js and dist/styles.css.
+for (const statement of sharedStyles.matchAll(/@import\s+['"]([^'"]+)['"];?/g)) {
+  if (!statement[1].startsWith('./')) throw new Error('Unexpected library stylesheet import: ' + statement[1]);
+  const contents = await readFile(new URL(statement[1], stylesheet), 'utf8');
+  sharedStyles = sharedStyles.replace(statement[0], contents);
+}
 const styles = await postcss([
   tailwindcss({
     ...tailwindConfig,

@@ -15,6 +15,7 @@ export const componentChecks = {
   'product-detail': 'Keep quantity and purchase actions reachable. The host determines availability and acknowledgement.',
   'approved-image': 'Provide a visible fallback and use a local asset for the offline demo.',
   'expandable-section': 'Use the native disclosure and let expanded content scroll with the page.',
+  'topic-browser': 'Check single-column narrow layouts and two-column wide layouts, swipe and keyboard paging, meaningful icons, whole-word labels, and selections. No network is needed.',
   'single-open-accordion': 'Keep headers keyboard-accessible and let long section titles wrap.',
   'learner-progress-ribbon': 'Keep step labels readable and save learner progress through a host adapter.',
   'legal-policy-kit': 'Keep long sections readable with native anchors. Review host data handling before publishing.',

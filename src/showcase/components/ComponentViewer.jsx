@@ -93,26 +93,28 @@ export const ComponentViewer = ({ component, tab, onSelectTab, offline = false, 
         </div>
 
         {/* Tab Switcher Navigation */}
-        <div role="tablist" aria-label="Component details" className="grid grid-cols-2 gap-2 mt-6 pt-4 border-t border-slate-800/80 sm:flex sm:flex-wrap">
+        <div role="tablist" aria-label="Component details" className="grid grid-cols-4 gap-2 mt-6 pt-4 border-t border-slate-800/80 sm:flex sm:flex-wrap">
           {tabs.map((tab, index) => (
             <button
               key={tab.id}
               type="button"
               role="tab"
               aria-selected={activeTab === tab.id}
+              aria-label={tab.label}
+              title={tab.label}
               id={instance + '-tab-' + tab.id}
               aria-controls={instance + '-panel-' + tab.id}
               tabIndex={activeTab === tab.id ? 0 : -1}
               onKeyDown={(event) => handleTabKey(event, index)}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex min-h-11 min-w-0 items-center gap-2 px-2 py-2 text-left rounded-xl text-xs font-semibold [overflow-wrap:anywhere] sm:px-4 transition-all ${
+              className={`flex min-h-11 min-w-0 items-center justify-center gap-2 px-2 py-2 text-left rounded-xl text-xs font-semibold sm:px-4 transition-all ${
                 activeTab === tab.id
                   ? 'bg-amber-500 text-slate-950 shadow-sm'
                   : 'text-slate-400 hover:text-white hover:bg-slate-800/80'
               }`}
             >
               {tab.icon}
-              <span>{tab.label}</span>
+              <span className="sr-only sm:not-sr-only text-balance">{tab.label}</span>
             </button>
           ))}
         </div>

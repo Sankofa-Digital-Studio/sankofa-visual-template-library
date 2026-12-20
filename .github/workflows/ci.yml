@@ -1,6 +1,6 @@
 name: Sankofa CI
 on:
-  push: { branches: [main] }
+  push: { branches: [dev, preview, main] }
   pull_request:
 permissions: { contents: read }
 concurrency:

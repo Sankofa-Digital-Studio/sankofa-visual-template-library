@@ -80,6 +80,23 @@ describe('App onboarding and navigation regressions', () => {
     expect(screen.getByRole('link', { name: 'Button', exact: true })).toHaveFocus();
     expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 120, behavior: 'instant' });
   });
+
+  it('restores the detail reading position on Forward after returning to results', async () => {
+    history.replaceState({}, '', '/?view=library');
+    render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Button', exact: true }));
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 360 });
+    await act(async () => {
+      history.back();
+      await new Promise((resolve) => window.addEventListener('popstate', resolve, { once: true }));
+    });
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+    await act(async () => {
+      history.forward();
+      await new Promise((resolve) => window.addEventListener('popstate', resolve, { once: true }));
+    });
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 360, behavior: 'instant' });
+  });
 });
 
 describe('ComponentViewer tab switching regressions', () => {

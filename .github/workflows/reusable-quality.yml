@@ -2,7 +2,7 @@ name: Sankofa quality
 on:
   workflow_call:
     inputs:
-      node-version: { type: string, default: '20', required: false }
+      node-version: { type: string, default: '24', required: false }
 jobs:
   quality:
     runs-on: ubuntu-latest

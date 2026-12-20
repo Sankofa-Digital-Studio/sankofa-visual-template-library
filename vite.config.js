@@ -32,11 +32,6 @@ function showcaseWorker() {
 
 export default defineConfig({
   plugins: [react(), showcaseWorker()],
-  esbuild: {
-    loader: 'jsx',
-    include: /src\/.*\.[jt]sx?$/,
-    exclude: [],
-  },
   server: {
     port: 5174,
   },

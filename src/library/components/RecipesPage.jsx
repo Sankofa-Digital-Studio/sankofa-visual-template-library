@@ -139,7 +139,7 @@ export const RecipesPage = ({ onReadRecipe }) => {
                   {item.title}
                 </h3>
 
-                <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-6">
+                <p className="text-xs text-slate-400 text-pretty leading-relaxed mb-6">
                   {item.desc}
                 </p>
 

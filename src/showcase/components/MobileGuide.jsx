@@ -17,7 +17,7 @@ export default function MobileGuide() {
       </div>
       <div>
         <h4 className="font-semibold">Integrate in React</h4>
-        <p className="mt-1 text-sm leading-6 text-slate-300">Import ResponsiveNavigation, OfflineSaveButton and OfflineSyncStatus from <code>@sankofa/ui</code>. Load <code>@sankofa/ui/styles.css</code> once in the app entry. Use real route URLs and pass activeHref so the selected destination exposes aria-current. Give your main content a focus target and add clearance below fixed navigation. Use OfflineSaveButton for local saves and OfflineSyncStatus for an account-specific outbox.</p>
+        <p className="mt-1 text-sm leading-6 text-slate-300">Import ResponsiveNavigation, OfflineSaveButton and OfflineSyncStatus from <code>@sankofa/ui</code>. Load <code>@sankofa/ui/styles.css</code> once in the app entry. Use real route URLs and pass activeId for the current parent destination, or activeHref for an exact URL match. Give your main content a focus target. ApplicationShell measures fixed navigation to keep actions visible when labels wrap or text grows. Use OfflineSaveButton for local saves and OfflineSyncStatus for an account-specific outbox.</p>
       </div>
       <div>
         <h4 className="font-semibold">Apply the pattern in Angular</h4>
@@ -26,12 +26,13 @@ export default function MobileGuide() {
     </div>
     <details className="rounded-xl border border-slate-700 p-3">
       <summary className="cursor-pointer py-2 font-semibold">Offline writes and server acknowledgement</summary>
-      <p className="my-2 text-sm leading-6 text-slate-300">Start one outbox per account. Keep the same operation ID across retries and deduplicate it on the server. Resolve the adapter only after acknowledgement. Call the cleanup returned by start on sign-out. Use remove to discard local entries according to your app’s retention policy.</p>
+      <p className="my-2 text-sm leading-6 text-slate-300">Start one outbox per account. Observers receive queued, sending, sent and needs-attention states. New entries trigger delivery while the outbox is started and the browser reports a connection. A transient failure returns the entry to queued; a permanent rejection needs an explicit retry. An interrupted sending entry replays with the same operation ID after reopening. Deduplicate that ID on the server and resolve the adapter only after acknowledgement. An unsent ID cannot be reused for a different JSON payload. Call the cleanup returned by start on sign-out; it stops event retries and notifications but does not cancel an in-flight adapter. Use remove for retention cleanup after delivery has settled.</p>
       <pre className="sankofa-scroll-region rounded-lg bg-slate-950 p-3 text-xs" tabIndex={0}><code>{`const outbox = createOfflineOutbox({ scope: accountId, send: sendAndConfirm });
 const stop = outbox.start({ onChange: renderQueue, onError: showError });
 await outbox.enqueue(payload, stableOperationId);
-await outbox.drain();
+await outbox.drain(); // Optional: wait for this delivery pass.
 // Call stop() when leaving the account.`}</code></pre>
+      <p className="my-2 text-sm leading-6 text-slate-300">Retries run at startup, reconnection, foreground return or explicit request. They do not require Background Sync, which is unavailable in Safari and Firefox. The host must bind its adapter to the correct account and decide how to resolve rejected submissions.</p>
     </details>
     <details className="rounded-xl border border-slate-700 p-3">
       <summary className="cursor-pointer py-2 font-semibold">Component-by-component guidance</summary>

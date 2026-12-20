@@ -1,8 +1,18 @@
-## Reference status
-
-Added a responsive reference status strip with accessible actions for draft review.
-
 # Changelog
+
+## [1.1.0] - 2026-12-20
+
+### Added
+
+- Added TopicBrowser and shared semantic icons with accessible names; preserve whole-word labels and layout-aware paging.
+- Added responsive ReferenceStatus and ConsentManager; include their styles in the packed UI consumer.
+- Added resilient offline delivery recovery and mobile navigation state restoration.
+
+### Changed
+
+- Reconciled all active feature and dependency changes with the existing registry (65 entries, 63 publicly importable entries, 78 named exports).
+- Upgraded Supabase, Autoprefixer, jsdom, Playwright and Vite; migrated JSX handling to the Vite 8 transformer and verified the packed consumer.
+- Consolidated mobile consent layout, removed clipped display copy, and aligned compact icon conventions.
 
 ## [1.0.0] - 2026-12-08
 

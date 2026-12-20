@@ -60,6 +60,7 @@ export {
   Sparkline,
   StatusBadge,
   Toast,
+  TopicBrowser,
   VideoModal,
   WorkflowCards,
   WorkflowStepper,

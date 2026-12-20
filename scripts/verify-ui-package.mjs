@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -29,6 +29,10 @@ try {
   const installed = join(modules, '@sankofa', 'ui');
   await mkdir(installed, { recursive: true });
   execFileSync('tar', ['-xf', archive, '--strip-components=1', '-C', installed]);
+  const css = await readFile(join(installed, 'dist/styles.css'), 'utf8');
+  if (!css.includes('.sk-reference-status') || !css.includes('.sk-ref-actions') || /@import\s+['"]\.\//.test(css)) {
+    throw new Error('Packed component CSS is incomplete or contains unresolved local imports.');
+  }
   for (const name of ['react', 'react-dom', 'lucide-react']) {
     await symlink(dirname(require.resolve(name + '/package.json')), join(modules, name), 'junction');
   }
@@ -44,6 +48,10 @@ try {
       projectId: 'isolated', policyVersion: '1', variant: 'inline', onDecision: () => {},
       categories: [{ id: 'analytics', label: 'Optional analytics' }],
     })), /Optional analytics/);
+    assert.match(renderToStaticMarkup(createElement(ui.ReferenceStatus, {status:'Draft',description:'Review'})), /Draft/);
+    assert.match(renderToStaticMarkup(createElement(ui.TopicBrowser, {
+      groups:[{id:'skills',label:'Digital skills',items:[{id:'typing',title:'Typing',icon:'typing'}]}],onSelect:()=>{}
+    })), /Typing/);
     assert.throws(() => import.meta.resolve('@sankofa/ui/dist/index.js'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
   `);
   execFileSync(process.execPath, [join(temp, 'verify.mjs')], { stdio: 'inherit' });
@@ -55,7 +63,7 @@ try {
     import App from './App.jsx';
     createRoot(document.getElementById('root')).render(<App />);
   `);
-  await build({ root: temp, configFile: false, esbuild: { jsx: 'automatic' } });
+  await build({ root: temp, configFile: false, oxc: { jsx: { runtime: 'automatic' } } });
   console.log(`Verified ${UI_EXPORT_NAMES.length} ESM exports and built the Vite consumer using the packed JS and CSS.`);
 } finally {
   await rm(temp, { recursive: true, force: true });

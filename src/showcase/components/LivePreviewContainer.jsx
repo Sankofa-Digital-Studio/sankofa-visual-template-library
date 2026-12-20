@@ -20,7 +20,6 @@ import {
   ResponsiveNavigation,
   ReferenceStatus,
   OfflineSaveButton,
-  OfflineSyncStatus,
   Drawer,
   LegalPolicyPage,
   NativePromptDialog,
@@ -29,6 +28,7 @@ import {
 } from '../../library/components';
 import { Play, Sparkles, Image, Bell, Layers, CheckCircle } from 'lucide-react';
 import ImportedComponentPreview from './ImportedComponentPreview';
+import OfflineOutboxPreview from './OfflineOutboxPreview';
 
 import { ConsentManager } from '../../library/consent/ConsentManager';
 
@@ -36,9 +36,9 @@ function ConsentPreview() {
   const [value, setValue] = useState(null);
   const [variant, setVariant] = useState('banner');
   const [offline, setOffline] = useState(false);
-  return <div className="w-full space-y-4 text-slate-100">
+  return <div className="w-full space-y-4 pb-20 text-slate-100 sm:pb-0">
     <div className="flex flex-wrap items-center gap-4">
-      <label>Presentation <select className="bg-slate-900" value={variant} onChange={e => setVariant(e.target.value)}>
+      <label className="inline-flex flex-wrap items-center gap-2">Presentation <select className="bg-slate-900" value={variant} onChange={e => setVariant(e.target.value)}>
         {['banner', 'inline', 'modal', 'drawer'].map(v => <option key={v}>{v}</option>)}
       </select></label>
       <label><input type="checkbox" checked={offline} onChange={e => setOffline(e.target.checked)} /> Offline</label>
@@ -47,9 +47,9 @@ function ConsentPreview() {
     <ConsentManager key={value ? 'known' : 'new'} projectId="preview" projectName="Studio" policyVersion="1"
       variant={variant} offline={offline} value={value} onDecision={setValue}
       categories={[
-        { id: 'core', label: 'Essential functionality', required: true, description: 'Keep your session active.' },
-        { id: 'analytics', label: 'Usage analytics', description: 'Count visits to improve the site.' },
-        { id: 'personalisation', label: 'Personalisation', description: 'Remember display preferences.' },
+        { id: 'core', label: 'Essential features', required: true, description: 'Keep your session active.' },
+        { id: 'analytics', label: 'Usage analytics', description: 'Count visits to this site.' },
+        { id: 'personalisation', label: 'Personalisation', description: 'Save your display settings.' },
       ]} />
     <p role="status">Demo only · {value?.decision ?? 'No decision'}</p>
   </div>;
@@ -69,15 +69,16 @@ export const LivePreviewContainer = ({ componentId }) => {
   const [isScrollLocked, setIsScrollLocked] = useState(false);
   const [previewLink, setPreviewLink] = useState('#example-overview');
   const [previewSaved, setPreviewSaved] = useState(false);
-  const [previewSync, setPreviewSync] = useState('queued');
   const [nativeDialogOpen, setNativeDialogOpen] = useState(false);
   const [nativeDialogResult, setNativeDialogResult] = useState('');
   const [busyDemoOpen, setBusyDemoOpen] = useState(false);
+
 
   // Custom hook test
   useScrollLock(isScrollLocked);
 
   const importedPreviewIds = [
+    'topic-browser',
     'button',
     'card',
     'feature-card',
@@ -212,10 +213,7 @@ export const LivePreviewContainer = ({ componentId }) => {
     case 'offline-save-button':
       return <OfflineSaveButton saved={previewSaved} onToggle={() => setPreviewSaved(!previewSaved)} />;
     case 'offline-sync-status':
-      return <div className="space-y-3">
-        <OfflineSyncStatus status={previewSync} pendingCount={previewSync === 'queued' ? 1 : 0} onRetry={() => setPreviewSync('sent')} />
-        <button type="button" onClick={() => setPreviewSync('queued')} className="min-h-11 rounded-lg border border-slate-700 px-3 text-sm">Reset demo</button>
-      </div>;
+      return <OfflineOutboxPreview />;
     case 'breadcrumbs':
       return (
         <div className="space-y-6">

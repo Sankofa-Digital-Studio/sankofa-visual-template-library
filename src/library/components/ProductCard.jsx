@@ -99,7 +99,7 @@ export const ProductCard = ({
 
         <h3
           onClick={() => onViewDetails?.(id)}
-          className="font-serif text-base sm:text-lg font-medium text-white group-hover:text-amber-300 transition-colors cursor-pointer line-clamp-1"
+          className="font-serif text-base sm:text-lg font-medium text-white group-hover:text-amber-300 transition-colors cursor-pointer text-balance"
         >
           {name}
         </h3>

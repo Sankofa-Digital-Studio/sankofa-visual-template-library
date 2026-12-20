@@ -4,8 +4,8 @@ import { Drawer } from '../foundations/Drawer';
 import Button from '../foundations/Button';
 
 const copy = {
-  title: 'Your privacy preferences', manage: 'Manage preferences',
-  summary: 'Choose which optional features to allow. You can change your choices later.',
+  title: 'Privacy choices', manage: 'Manage preferences',
+  summary: 'Choose optional features now or change them later.',
   policy: 'Privacy policy', reject: 'Reject optional', accept: 'Accept all',
   save: 'Save preferences', withdraw: 'Withdraw optional consent', required: 'Always active',
   loading: 'Loading preferences…', saving: 'Saving…', saved: 'Preferences saved.',
@@ -80,21 +80,22 @@ function Preferences({ t, current, categories, value, projectId, projectName, po
   const intro = <>
     {projectName && <p className="text-sm font-semibold text-amber-300">{projectName}</p>}
     {value && !current && <p role="status">{t.outdated}</p>}
-    <p className="text-sm leading-6 text-slate-300">{t.summary}</p>
+    <p className="text-sm text-balance leading-6 text-slate-300">{t.summary}</p>
     {privacyUrl && <a className="text-sm text-amber-300 underline" href={privacyUrl}>{t.policy}</a>}
   </>;
-  const editor = <div lang={locale} className="space-y-4 break-words text-slate-100">
+  const editor = <div lang={locale} className="space-y-4 text-pretty text-slate-100">
     {intro}
     {categories.map(c => <label key={c.id} className="flex min-h-11 items-start gap-3 border-t border-slate-700 pt-3">
       <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-amber-400"
         checked={selected[c.id]} disabled={busy || c.required === true}
         onChange={e => { edit({ ...selected, [c.id]: e.target.checked }); setStatus(''); }} />
-      <span className="min-w-0 font-semibold">{c.label}{c.required === true && ' · ' + t.required}
-        <span className="block text-sm font-normal leading-6 text-slate-300">{c.description}</span>
-        {c.details && <span className="block text-sm font-normal text-slate-300">{c.details}</span>}
+      <span className="min-w-0 font-semibold"><span className="block text-balance">{c.label}</span>
+        {c.required === true && <span className="block text-sm font-medium text-amber-300">{t.required}</span>}
+        <span className="block text-sm text-balance font-normal leading-6 text-slate-300">{c.description}</span>
+        {c.details && <span className="block text-sm text-balance font-normal text-slate-300">{c.details}</span>}
       </span>
     </label>)}
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap [&>button]:scroll-mb-24 [&>button]:text-balance">
       {reject}
       {action(t.save, () => submit(selected))}
       {draft && inline && <Button disabled={busy} variant="ghost" onClick={cancel}>{t.cancel}</Button>}
@@ -102,11 +103,11 @@ function Preferences({ t, current, categories, value, projectId, projectName, po
     {message}
   </div>;
   return <section lang={locale} aria-label={t.title}
-    className="space-y-3 rounded-2xl border border-slate-700 bg-slate-950 p-4 text-slate-100 sm:p-6">
-    <h2 className="text-lg font-semibold">{t.title}</h2>
+    className="space-y-3 scroll-mb-24 text-pretty rounded-2xl border border-slate-700 bg-slate-950 p-4 text-slate-100 sm:p-6">
+    <h2 className="text-lg text-balance font-semibold">{t.title}</h2>
     {inline ? editor : <>
       {!current && intro}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap [&>button]:scroll-mb-24 [&>button]:text-balance">
         {variant === 'banner' && !current && reject}
         <Button disabled={busy} className="min-h-11" variant="ghost"
           onClick={() => { edit(confirmed); setStatus(''); }}>{t.manage}</Button>
