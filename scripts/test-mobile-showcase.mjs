@@ -71,7 +71,7 @@ try {
     if (id === 'consent-manager') {
       const manage = page.getByRole('button', { name: 'Manage preferences', exact: true });
       await manage.click();
-      const dialog = page.getByRole('dialog', { name: 'Your privacy preferences' });
+      const dialog = page.getByRole('dialog', { name: 'Privacy choices' });
       const analytics = dialog.getByRole('checkbox', { name: /Usage analytics/ });
       assert.equal(await analytics.isChecked(), false);
       await analytics.check();
@@ -85,6 +85,31 @@ try {
       await manage.click();
       await dialog.getByRole('button', { name: 'Withdraw optional consent' }).click();
       await page.getByText('Demo only · withdrawn', { exact: true }).waitFor();
+
+      const presentation = page.getByRole('combobox', { name: 'Presentation' });
+      for (const width of [320, 390, 430, 1363]) {
+        await page.setViewportSize({ width, height: 844 });
+        for (const layout of ['banner', 'inline', 'modal', 'drawer']) {
+          await page.getByRole('button', { name: 'Reset choices' }).click();
+          await presentation.selectOption(layout);
+          if (layout !== 'inline') await manage.click();
+          const editor = layout === 'inline' ? page.getByRole('region', { name: 'Privacy choices' }) : dialog;
+          const status = editor.getByText('Always active', { exact: true });
+          await status.waitFor();
+          assert.ok(await status.evaluate(node => node.offsetHeight <= parseFloat(getComputedStyle(node).lineHeight) + 1),
+            layout + ' splits Always active at ' + width);
+          assert.ok(await editor.evaluate(node => node.scrollWidth <= node.clientWidth + 1));
+          await editor.getByRole('checkbox', { name: /Usage analytics/ }).check();
+          await editor.getByRole('button', { name: 'Save preferences' }).click();
+          await page.getByText('Demo only · custom', { exact: true }).waitFor();
+          if (layout !== 'inline') await manage.click();
+          await editor.getByRole('button', { name: 'Withdraw optional consent' }).click();
+          await page.getByText('Demo only · withdrawn', { exact: true }).waitFor();
+        }
+      }
+      await page.setViewportSize({ width: 320, height: 740 });
+      await presentation.selectOption('banner');
+      await page.getByRole('button', { name: 'Reset choices' }).click();
     }
     const width = await page.evaluate(() => ({ body: document.documentElement.scrollWidth, viewport: innerWidth }));
     assert.ok(width.body <= width.viewport + 1, `${id} overflows the mobile viewport (${width.body} > ${width.viewport})`);
