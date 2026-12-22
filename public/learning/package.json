@@ -1,18 +1,22 @@
 {
   "name": "@sankofa/learning",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "exports": {
     ".": "./index.mjs",
     "./controls.css": "./controls.css",
     "./dashboard": "./dashboard.mjs",
-    "./dashboard.css": "./dashboard.css"
+    "./dashboard.css": "./dashboard.css",
+    "./progress": "./progress.mjs",
+    "./progress.css": "./progress.css"
   },
   "files": [
     "index.mjs",
     "controls.css",
     "dashboard.mjs",
-    "dashboard.css"
+    "dashboard.css",
+    "progress.mjs",
+    "progress.css"
   ]
 }
