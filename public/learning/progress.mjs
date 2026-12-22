@@ -13,14 +13,14 @@ function button(text,fn){
 export function MasteryHistory({attempts,levels}){
  const root=el('section',null,'sk-records')
  const topics=[...new Set(attempts.map(a=>a.topic))]
- root.append(el('h2','Mastery history'),el('p',attempts.length?attempts.length+' completed sessions · '+topics.length+' topics':'Complete a case and its follow-up to start your history.'))
+ root.append(el('h2','Mastery history'),el('p',attempts.length?attempts.length+' completed '+(attempts.length===1?'session':'sessions')+' · '+topics.length+(topics.length===1?' topic':' topics'):'Complete a case and its follow-up to start your history.'))
  const ordered=attempts.slice().sort((a,b)=>(b.at||'').localeCompare(a.at||''))
  for(const topic of topics){
   const rows=ordered.filter(a=>a.topic===topic)
   const group=el('details'),title=el('summary',topic)
   const scores=rows.filter(a=>a.score!=null)
   const changes=scores.length>1?scores[1].score+' → '+scores[0].score:scores[0]?.score
-  title.append(el('small',rows.length+' sessions'+(changes!=null?' · Diagnostic '+changes+' / '+scores[0].total:'')))
+  title.append(el('small',rows.length+(rows.length===1?' session':' sessions')+(changes!=null?' · Diagnostic '+changes+' / '+scores[0].total:'')))
   group.append(title)
   group.name='sk-history'
   for(const r of rows){
@@ -35,7 +35,7 @@ export function MasteryHistory({attempts,levels}){
     })
     item.append(cells)
    }
-   item.append(el('p',r.gaps.length?'Review '+r.gaps.join(' · '):'All sampled decisions correct'))
+   item.append(el('p',r.gaps.length?'Review · '+r.gaps.join(' · '):'All sampled decisions correct'))
    group.append(item)
   }
   root.append(group)
