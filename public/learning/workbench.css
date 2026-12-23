@@ -1,0 +1,20 @@
+.sk-bench{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;color:#103139;margin:12px 0;align-items:start}
+.sk-bench>*{padding:18px;border-radius:17px;min-width:0;overflow-wrap:anywhere}
+.sk-bench aside{background:linear-gradient(135deg,#103139,#075451);color:white}
+.sk-bench small{color:#95efde;font-weight:bold;letter-spacing:.05em}
+.sk-bench h2,.sk-bench h3{line-height:1.25;margin:10px 0;font-size:1.18rem}
+.sk-bench .sk-terminal{background:#08262b;border:1px solid #41837e;border-radius:10px;font: .89rem/1.45 ui-monospace,monospace;padding:12px;color:#d7f8ef}
+.sk-terminal b{color:#7bedd1}.sk-terminal p{margin:6px 0}
+.sk-bench-task{border:1px solid #c6d9d5;background:white}
+.sk-bench ol{display:flex;list-style:none;padding:0;margin:0 0 14px;gap:4px;justify-content:space-between;flex-wrap:wrap}
+.sk-bench li{color:#475d63;font-size:.82rem;border-bottom:3px solid #dfebea;padding-bottom:5px}
+.sk-bench [aria-current]{color:#103139;font-weight:bold;border-color:#efaa35}
+.sk-bench .passed-step{border-color:#00776c}
+.sk-bench button{cursor:pointer;display:block;font:inherit;background:#ffca71;color:#103139;padding:10px 12px;border-radius:10px;min-height:44px;width:100%;border:1px solid transparent;font-weight:650;margin-top:10px}
+.sk-bench button[data-choice]{background:white;border-color:#97afa9;text-align:left;font-weight:500}
+.sk-bench button[aria-pressed=true]{background:#def6ee;border-color:#006559;box-shadow:inset 4px 0 #006559}
+.sk-bench button:disabled{color:#536765;background:#eef3f2;cursor:default}
+.sk-bench summary{font-weight:650;cursor:pointer;min-height:44px;padding:10px 0}
+.sk-bench :focus-visible{outline:3px solid #206ac4;outline-offset:2px}
+.sk-bench p:empty{display:none}
+@media(max-width:720px){.sk-bench{grid-template-columns:100%;gap:8px}.sk-bench>*{padding:12px}.sk-bench li{font-size:.76rem}}

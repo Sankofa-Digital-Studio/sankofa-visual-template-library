@@ -1,7 +1,7 @@
 {
   "name": "@sankofa/learning",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "exports": {
     ".": "./index.mjs",
@@ -11,7 +11,9 @@
     "./progress": "./progress.mjs",
     "./progress.css": "./progress.css",
     "./adaptive": "./adaptive.mjs",
-    "./adaptive.css": "./adaptive.css"
+    "./adaptive.css": "./adaptive.css",
+    "./workbench": "./workbench.mjs",
+    "./workbench.css": "./workbench.css"
   },
   "files": [
     "index.mjs",
@@ -21,6 +23,8 @@
     "progress.mjs",
     "progress.css",
     "adaptive.mjs",
-    "adaptive.css"
+    "adaptive.css",
+    "workbench.mjs",
+    "workbench.css"
   ]
 }
