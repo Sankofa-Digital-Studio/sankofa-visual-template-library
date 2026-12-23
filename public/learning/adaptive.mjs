@@ -19,7 +19,7 @@ export function chooseQuestion(bank,history=[],evidence=[],delayed=false){
  const target=last?last.level+(last.pass?1:-1):gap?.level??(evidence.length?5:3)
  const seen=new Map(history.map((r,i)=>[r.id,i]))
  const eligible=bank.filter(q=>bank.length===1||q.id!==last?.id)
- const rank=q=>Math.abs(target-q.level)+(seen.has(q.id)?(delayed?10:2)+(seen.get(q.id)+1)/(history.length+1):0)
+ const rank=q=>Math.abs(target-q.level)+(seen.has(q.id)?(delayed?10:0.1)+0.5*(seen.get(q.id)+1)/(history.length+1):0)
  return eligible.sort((a,b)=>rank(a)-rank(b)||b.level-a.level)[0]
 }
 function el(tag,text,cls){
