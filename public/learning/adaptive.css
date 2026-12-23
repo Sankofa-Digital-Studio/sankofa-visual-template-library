@@ -1,0 +1,9 @@
+.sk-adapt fieldset{border:none;padding:0;min-width:0;margin:12px 0}.sk-adapt legend{font-weight:700;font-size:1.08rem;margin-bottom:10px}
+.sk-adapt fieldset:first-child label{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #99b4b1;border-radius:10px;margin-bottom:7px;min-height:46px;cursor:pointer}
+.sk-adapt label:has(:checked){background:#dbf7ed;outline:2px solid #006858}
+.sk-adapt input{accent-color:#006858}
+.sk-adapt button{width:100%;background:#ffc66b;color:#103139;min-height:46px;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer}
+.sk-retention{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}
+.sk-retention div{display:grid;text-align:center;padding:9px 1px;font-size:.83rem;border-radius:10px;background:#edf3f2;color:#24424a}
+.sk-retention .due{background:#ffe2ab;color:#653600}.sk-retention .done{background:#d5f4ea;color:#005345}
+@media(max-width:350px){.sk-retention{grid-template-columns:repeat(2,1fr)}}
