@@ -13,7 +13,7 @@
   },
   "license": "UNLICENSED",
   "dependencies": {
-    "lucide-react": "^0.556.0"
+    "lucide-react": "^1.94.0"
   },
   "files": [
     "dist"

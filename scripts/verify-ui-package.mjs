@@ -1,3 +1,4 @@
+import { checkPackedCss } from './check-packed-css.mjs';
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -30,9 +31,7 @@ try {
   await mkdir(installed, { recursive: true });
   execFileSync('tar', ['-xf', archive, '--strip-components=1', '-C', installed]);
   const css = await readFile(join(installed, 'dist/styles.css'), 'utf8');
-  if (!css.includes('.sk-reference-status') || !css.includes('.sk-ref-actions') || /@import\s+['"]\.\//.test(css)) {
-    throw new Error('Packed component CSS is incomplete or contains unresolved local imports.');
-  }
+  checkPackedCss(css);
   for (const name of ['react', 'react-dom', 'lucide-react']) {
     await symlink(dirname(require.resolve(name + '/package.json')), join(modules, name), 'junction');
   }
