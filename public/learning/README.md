@@ -1,0 +1,16 @@
+# Sankofa learning controls
+Open /learning/index.html for the interactive example. Import index.mjs and include controls.css from this directory together. The package has no framework dependencies.
+OneClueChanges accepts a facts record, change with key and value, optional title and showChange boolean. Render again with showChange true after the initial response.
+ConfidenceCheck accepts name (unique per fieldset in a form), labels, optional selected index value and onChange(index). Selection is required by native form validation. Consumers own grading, content and persistence. Pin a reviewed Git revision and check file digests when bundling for offline use.
+
+## LearnerDashboard
+Import LearnerDashboard and revisionPath from ./dashboard.mjs and include dashboard.css. Pass levels (ordered labels), optional guide (one prompt per level), and topics. Each topic supplies group, name, pending, status, href, practice, resource, resourceLabel and observations. Pass only submitted decisions with level (one-based), pass, confidence (0–2), skill, prompt, response and why. The host validates records and owns progress, resource selection and persistence. The path takes one priority per topic, confident misses first, then other misses, incomplete cases and untested topics. Totals are evidence counts, never mastery ratings.
+
+## MasteryHistory and ProgressPortability
+Import from ./progress.mjs with progress.css. MasteryHistory accepts levels and completed attempts with topic, ISO at or null, optional score and total, summary, levels of score/total, and gaps. Supply comparable assessments per topic. ProgressPortability accepts description, filename, maxBytes, download() returning JSON-compatible data, preview(value) returning a read-only plan with summary, and commit(value, plan) returning a status string. The host must validate all data, handle concurrency and decide how to merge. Transfers are user-initiated plaintext files. No analytics, accounts or upload endpoint.
+
+## Adaptive practice and retention
+Import AdaptiveQuestion, RetentionChecks, retentionPlan and chooseQuestion from ./adaptive.mjs with controls.css and adaptive.css. Use unique question IDs, prompt, options and numeric level. Supply an onAnswer callback to grade and persist the selected answer and confidence. chooseQuestion expects oldest-first history with id, pass and level, and optional diagnostic evidence with pass, level and confidence. Delayed checks prefer unseen items. retentionPlan accepts a start timestamp, records with offset, at and pass, and an optional clock in milliseconds. Offsets are absolute elapsed days, with at least 24 hours between catch-up checks. Pass its result as plan to RetentionChecks.
+
+## TechnicianWorkbench
+Import TechnicianWorkbench and markTicket from ./workbench.mjs with workbench.css. Mount one instance with a reference, ticket, optional initial array of zero to three locked choices, optional outcomes pair and synchronous onChange(answers) and onComplete(answers, grade) callbacks. Supply ticket title, brief, tests of label/result pairs, causes, fixes and checks as arrays of strings, four zero-based answer indices in key and a rationale in why. First test counts even when more evidence is collected. Host owns persistence and recovery. This is a learning simulation, not a real device interface.

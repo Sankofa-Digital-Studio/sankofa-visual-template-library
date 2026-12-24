@@ -1,0 +1,30 @@
+{
+  "name": "@sankofa/learning",
+  "private": true,
+  "version": "0.5.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs",
+    "./controls.css": "./controls.css",
+    "./dashboard": "./dashboard.mjs",
+    "./dashboard.css": "./dashboard.css",
+    "./progress": "./progress.mjs",
+    "./progress.css": "./progress.css",
+    "./adaptive": "./adaptive.mjs",
+    "./adaptive.css": "./adaptive.css",
+    "./workbench": "./workbench.mjs",
+    "./workbench.css": "./workbench.css"
+  },
+  "files": [
+    "index.mjs",
+    "controls.css",
+    "dashboard.mjs",
+    "dashboard.css",
+    "progress.mjs",
+    "progress.css",
+    "adaptive.mjs",
+    "adaptive.css",
+    "workbench.mjs",
+    "workbench.css"
+  ]
+}
