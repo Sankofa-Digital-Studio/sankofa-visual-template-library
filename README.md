@@ -16,7 +16,7 @@ The **Sankofa Visual Template Library** provides a growing registry of productio
 ## Component inventory
 
 <!-- BEGIN GENERATED INVENTORY -->
-The registry has **62 entries**. **60** have supported imports from `@sankofa/ui`.
+The registry has **63 entries**. **61** have supported imports from `@sankofa/ui`.
 
 | Registry entry | Category | Package API or internal status |
 | --- | --- | --- |
@@ -70,6 +70,7 @@ The registry has **62 entries**. **60** have supported imports from `@sankofa/ui
 | Offline Save Button | Operations & Feedback | `OfflineSaveButton` |
 | Offline Sync Status | Operations & Feedback | `OfflineSyncStatus` |
 | Operational Metric Strip | Operations & Feedback | `OperationalMetricStrip` |
+| Reference Status | Operations & Feedback | `ReferenceStatus` |
 | Sparkline | Operations & Feedback | `Sparkline` |
 | Status Badge | Operations & Feedback | `StatusBadge` |
 | Workflow Cards | Operations & Feedback | `WorkflowCards` |
@@ -83,7 +84,7 @@ The registry has **62 entries**. **60** have supported imports from `@sankofa/ui
 | Customer Reviews Full Page | Pages | Internal template with embedded storefront ratings and reviews. |
 | Recipes & Lifestyle Full Page | Pages | Internal template with embedded storefront recipe data. |
 
-Additional package exports include `ProductCatalogue`, `buildRepairSummary`, `createOfflineOutbox`, `getDiagnosticActionLabel`, `validateLegalConfig`.
+Additional package exports include `ActionGroup`, `ProductCatalogue`, `RequestConsent`, `buildRepairSummary`, `createOfflineOutbox`, `getDiagnosticActionLabel`, `validateLegalConfig`.
 
 <!-- END GENERATED INVENTORY -->
 
@@ -149,3 +150,7 @@ See [docs/native-web-primitives.md](docs/native-web-primitives.md) and [src/libr
 - [SUPPORT.md](SUPPORT.md) — Documentation and issue routing
 - [CHANGELOG.md](CHANGELOG.md) — Release and promotion history
 - [LICENSE](LICENSE) — Apache License 2.0
+
+## Request consent component
+
+[Request consent usage and props](docs/request-consent.md).

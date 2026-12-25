@@ -2,6 +2,7 @@
   "generatedAt": "2026-12-08",
   "policy": "Source applications remain unchanged. Imported components are normalized to React 19 and Tailwind conventions.",
   "entries": [
+    { "id": "reference-status", "sourceProject": "facilitator-reference-portal-review", "sourcePath": "reference-status.css", "adaptation": "Portable draft status and action layout with a React wrapper." },
     { "id": "button", "sourceProject": "phekong-commerce-platform", "sourcePath": "src/components/ui/Button.tsx", "adaptation": "Removed project CSS and converted variants to library Tailwind tokens." },
     { "id": "card", "sourceProject": "phekong-commerce-platform", "sourcePath": "src/components/ui/Card.tsx", "adaptation": "Removed project CSS and retained semantic article/header/body/footer structure." },
     { "id": "feature-card", "sourceProject": "phekong-commerce-platform", "sourcePath": "src/components/ui/FeatureCard.tsx", "adaptation": "Added optional icon and library surface styling." },

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   Breadcrumbs,
   Container,
@@ -18,6 +18,7 @@ import {
   ReviewsPage,
   useScrollLock,
   ResponsiveNavigation,
+  ReferenceStatus,
   OfflineSaveButton,
   OfflineSyncStatus,
   Drawer,
@@ -28,6 +29,45 @@ import {
 } from '../../library/components';
 import { Play, Sparkles, Image, Bell, Layers, CheckCircle } from 'lucide-react';
 import ImportedComponentPreview from './ImportedComponentPreview';
+
+const IMPORTED_PREVIEW_IDS = new Set([
+  'button',
+  'card',
+  'feature-card',
+  'site-footer',
+  'command-palette',
+  'action-feedback',
+  'commerce-route-hero',
+  'product-detail',
+  'approved-image',
+  'expandable-section',
+  'single-open-accordion',
+  'learner-progress-ribbon',
+  'status-badge',
+  'workflow-stepper',
+  'export-menu',
+  'inline-feedback',
+  'toast-notification-system',
+  'data-table-shell',
+  'delivery-process-flow',
+  'capability-grid',
+  'principles-matrix',
+  'direct-contact-panel',
+  'coverage-progress-card',
+  'coursework-marks-planner',
+  'diagnostic-assessment-card',
+  'repair-studio-card',
+  'workspace-action-strip',
+  'operational-metric-strip',
+  'interactive-stat-card',
+  'workflow-cards',
+  'workflow-system-map',
+  'capability-disclosure',
+  'filter-toolbar',
+  'grouped-tab-nav',
+  'progress-bar',
+  'sparkline',
+]);
 
 export const LivePreviewContainer = ({ componentId }) => {
   // Demo states
@@ -51,56 +91,18 @@ export const LivePreviewContainer = ({ componentId }) => {
   // Custom hook test
   useScrollLock(isScrollLocked);
 
-  const importedPreviewIds = [
-    'button',
-    'card',
-    'feature-card',
-    'site-footer',
-    'command-palette',
-    'action-feedback',
-    'commerce-route-hero',
-    'product-detail',
-    'approved-image',
-    'expandable-section',
-    'single-open-accordion',
-    'learner-progress-ribbon',
-    'status-badge',
-    'workflow-stepper',
-    'export-menu',
-    'inline-feedback',
-    'toast-notification-system',
-    'data-table-shell',
-    'delivery-process-flow',
-    'capability-grid',
-    'principles-matrix',
-    'direct-contact-panel',
-    'coverage-progress-card',
-    'coursework-marks-planner',
-    'diagnostic-assessment-card',
-    'repair-studio-card',
-    'workspace-action-strip',
-    'operational-metric-strip',
-    'interactive-stat-card',
-    'workflow-cards',
-    'workflow-system-map',
-    'capability-disclosure',
-    'filter-toolbar',
-    'grouped-tab-nav',
-    'progress-bar',
-    'sparkline',
-  ];
-  if (importedPreviewIds.includes(componentId)) {
-    return <ImportedComponentPreview componentId={componentId} />;
-  }
-
-  const addToast = (variant, title, message) => {
+  const addToast = useCallback((variant, title, message) => {
     const id = Date.now().toString();
     setActiveToasts((prev) => [...prev, { id, variant, title, message }]);
-  };
+  }, []);
 
-  const removeToast = (id) => {
+  const removeToast = useCallback((id) => {
     setActiveToasts((prev) => prev.filter((t) => t.id !== id));
-  };
+  }, []);
+
+  if (IMPORTED_PREVIEW_IDS.has(componentId)) {
+    return <ImportedComponentPreview componentId={componentId} />;
+  }
 
   switch (componentId) {
     case 'legal-policy-kit':
@@ -179,6 +181,9 @@ export const LivePreviewContainer = ({ componentId }) => {
     case 'responsive-navigation':
       return <ResponsiveNavigation inline links={[{ href: '#example-overview', label: 'Overview' }, { href: '#example-components', label: 'Components' }]}
         activeHref={previewLink} onNavigate={(event, href) => { event.preventDefault(); setPreviewLink(href); }} />;
+    case 'reference-status':
+      return <ReferenceStatus status="Draft for review" description="The reviewer can confirm outstanding details."
+        actions={<button type="button" onClick={() => window.print()}>Print preview</button>} />;
     case 'offline-save-button':
       return <OfflineSaveButton saved={previewSaved} onToggle={() => setPreviewSaved(!previewSaved)} />;
     case 'offline-sync-status':
