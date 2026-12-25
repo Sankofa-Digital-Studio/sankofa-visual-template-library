@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   Breadcrumbs,
   Container,
@@ -55,6 +55,46 @@ function ConsentPreview() {
   </div>;
 }
 
+const IMPORTED_PREVIEW_IDS = new Set([
+  'topic-browser',
+  'button',
+  'card',
+  'feature-card',
+  'site-footer',
+  'command-palette',
+  'action-feedback',
+  'commerce-route-hero',
+  'product-detail',
+  'approved-image',
+  'expandable-section',
+  'single-open-accordion',
+  'learner-progress-ribbon',
+  'status-badge',
+  'workflow-stepper',
+  'export-menu',
+  'inline-feedback',
+  'toast-notification-system',
+  'data-table-shell',
+  'delivery-process-flow',
+  'capability-grid',
+  'principles-matrix',
+  'direct-contact-panel',
+  'coverage-progress-card',
+  'coursework-marks-planner',
+  'diagnostic-assessment-card',
+  'repair-studio-card',
+  'workspace-action-strip',
+  'operational-metric-strip',
+  'interactive-stat-card',
+  'workflow-cards',
+  'workflow-system-map',
+  'capability-disclosure',
+  'filter-toolbar',
+  'grouped-tab-nav',
+  'progress-bar',
+  'sparkline',
+]);
+
 export const LivePreviewContainer = ({ componentId }) => {
   // Demo states
   const [breadcrumbSeparator, setBreadcrumbSeparator] = useState('chevron');
@@ -77,57 +117,18 @@ export const LivePreviewContainer = ({ componentId }) => {
   // Custom hook test
   useScrollLock(isScrollLocked);
 
-  const importedPreviewIds = [
-    'topic-browser',
-    'button',
-    'card',
-    'feature-card',
-    'site-footer',
-    'command-palette',
-    'action-feedback',
-    'commerce-route-hero',
-    'product-detail',
-    'approved-image',
-    'expandable-section',
-    'single-open-accordion',
-    'learner-progress-ribbon',
-    'status-badge',
-    'workflow-stepper',
-    'export-menu',
-    'inline-feedback',
-    'toast-notification-system',
-    'data-table-shell',
-    'delivery-process-flow',
-    'capability-grid',
-    'principles-matrix',
-    'direct-contact-panel',
-    'coverage-progress-card',
-    'coursework-marks-planner',
-    'diagnostic-assessment-card',
-    'repair-studio-card',
-    'workspace-action-strip',
-    'operational-metric-strip',
-    'interactive-stat-card',
-    'workflow-cards',
-    'workflow-system-map',
-    'capability-disclosure',
-    'filter-toolbar',
-    'grouped-tab-nav',
-    'progress-bar',
-    'sparkline',
-  ];
-  if (importedPreviewIds.includes(componentId)) {
-    return <ImportedComponentPreview componentId={componentId} />;
-  }
-
-  const addToast = (variant, title, message) => {
+  const addToast = useCallback((variant, title, message) => {
     const id = Date.now().toString();
     setActiveToasts((prev) => [...prev, { id, variant, title, message }]);
-  };
+  }, []);
 
-  const removeToast = (id) => {
+  const removeToast = useCallback((id) => {
     setActiveToasts((prev) => prev.filter((t) => t.id !== id));
-  };
+  }, []);
+
+  if (IMPORTED_PREVIEW_IDS.has(componentId)) {
+    return <ImportedComponentPreview componentId={componentId} />;
+  }
 
   switch (componentId) {
     case 'legal-policy-kit':
