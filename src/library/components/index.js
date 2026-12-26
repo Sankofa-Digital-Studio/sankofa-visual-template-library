@@ -54,6 +54,7 @@ export {
   OperationalMetricStrip,
   InteractiveStatCard,
   Sparkline,
+  RequestConsent,
 } from '../operations';
 export {
   LegalPolicyPage,
