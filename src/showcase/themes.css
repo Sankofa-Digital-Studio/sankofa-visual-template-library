@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Sankofa Visual Template Library — 2026 Unified Showcase Theme Tokens
+   Presets: spatial (default) · daylight (Geist Bento) · executive (B2B)
+   Scoped strictly to the showcase app shell; @sankofa/ui primitives stay clean.
+   ========================================================================== */
+
+:root,
+[data-theme="spatial"] {
+  color-scheme: dark;
+  --sk-canvas: #08090A;
+  --sk-panel: #111215;
+  --sk-panel-elevated: #17191E;
+  --sk-border: rgba(255, 255, 255, 0.10);
+  --sk-border-strong: rgba(255, 255, 255, 0.16);
+  --sk-ink: #F4F5F6;
+  --sk-muted: #9CA3AF;
+  --sk-accent: #34D399;
+  --sk-accent-soft: rgba(52, 211, 153, 0.10);
+  --sk-cta-bg: #F4F5F6;
+  --sk-cta-ink: #08090A;
+  --sk-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --sk-hero-bg:
+    radial-gradient(ellipse 880px 380px at 50% -60px, rgba(255, 255, 255, 0.07), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    var(--sk-canvas);
+  --sk-hero-size: 100% 100%, 24px 24px, 100% 100%;
+  --sk-header-bg: rgba(8, 9, 10, 0.86);
+}
+
+[data-theme="daylight"] {
+  color-scheme: light;
+  --sk-canvas: #FAFAFA;
+  --sk-panel: #FFFFFF;
+  --sk-panel-elevated: #F4F4F5;
+  --sk-border: #E4E4E7;
+  --sk-border-strong: #D4D4D8;
+  --sk-ink: #09090B;
+  --sk-muted: #52525B;
+  --sk-accent: #0F6B4E;
+  --sk-accent-soft: rgba(15, 107, 78, 0.08);
+  --sk-cta-bg: #09090B;
+  --sk-cta-ink: #FFFFFF;
+  --sk-bevel: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --sk-hero-bg:
+    linear-gradient(to right, rgba(228, 228, 231, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(228, 228, 231, 0.5) 1px, transparent 1px),
+    var(--sk-canvas);
+  --sk-hero-size: 48px 48px, 48px 48px, 100% 100%;
+  --sk-header-bg: rgba(250, 250, 250, 0.90);
+}
+
+[data-theme="executive"] {
+  color-scheme: dark;
+  --sk-canvas: #0B1412;
+  --sk-panel: #13221E;
+  --sk-panel-elevated: #182A25;
+  --sk-border: rgba(214, 166, 71, 0.22);
+  --sk-border-strong: rgba(214, 166, 71, 0.38);
+  --sk-ink: #F8FAF9;
+  --sk-muted: #A6B8B2;
+  --sk-accent: #E2B85E;
+  --sk-accent-soft: rgba(214, 166, 71, 0.12);
+  --sk-cta-bg: #D6A647;
+  --sk-cta-ink: #0B1412;
+  --sk-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --sk-hero-bg:
+    radial-gradient(ellipse 760px 360px at 84% 12%, rgba(214, 166, 71, 0.09), transparent 70%),
+    radial-gradient(ellipse 680px 340px at 10% 80%, rgba(13, 110, 82, 0.18), transparent 70%),
+    var(--sk-canvas);
+  --sk-hero-size: 100% 100%, 100% 100%, 100% 100%;
+  --sk-header-bg: rgba(11, 20, 18, 0.88);
+}
+
+.sk-showcase-body {
+  background-color: var(--sk-canvas);
+  color: var(--sk-ink);
+}
+
+.sk-showcase-shell {
+  background-color: var(--sk-canvas);
+  color: var(--sk-ink);
+}
+
+.sk-showcase-header {
+  background-color: var(--sk-header-bg);
+  border-bottom: 1px solid var(--sk-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.sk-showcase-hero {
+  background: var(--sk-hero-bg);
+  background-size: var(--sk-hero-size);
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-surface-card {
+  background-color: var(--sk-panel);
+  border: 1px solid var(--sk-border);
+  box-shadow: var(--sk-bevel);
+}
+
+.sk-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--sk-border-strong);
+  background-color: var(--sk-accent-soft);
+  color: var(--sk-accent);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.sk-cta-primary {
+  background-color: var(--sk-cta-bg);
+  color: var(--sk-cta-ink);
+  border: 1px solid var(--sk-cta-bg);
+  border-radius: 8px;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.sk-cta-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.sk-cta-secondary {
+  background-color: var(--sk-panel);
+  color: var(--sk-ink);
+  border: 1px solid var(--sk-border-strong);
+  border-radius: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.sk-cta-secondary:hover {
+  border-color: var(--sk-accent);
+}
+
+.sk-theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background-color: var(--sk-panel);
+  border: 1px solid var(--sk-border);
+}
+
+.sk-theme-btn {
+  min-height: 36px;
+  padding: 0 0.7rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sk-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sk-theme-btn:hover {
+  color: var(--sk-ink);
+}
+
+.sk-theme-btn[aria-pressed="true"] {
+  background-color: var(--sk-cta-bg);
+  color: var(--sk-cta-ink);
+}
+
+/* Theme the showcase navigation rail cleanly across all 3 presets */
+.sk-showcase-shell .sankofa-navigation {
+  background-color: var(--sk-canvas);
+  border-color: var(--sk-border);
+}
+.sk-showcase-shell .sankofa-navigation [aria-current="page"] {
+  background-color: var(--sk-cta-bg);
+  color: var(--sk-cta-ink);
+  border-radius: 8px;
+}
+.sk-showcase-shell .sankofa-navigation a:not([aria-current="page"]) {
+  color: var(--sk-muted);
+  border-radius: 8px;
+}
+.sk-showcase-shell .sankofa-navigation a:not([aria-current="page"]):hover {
+  background-color: var(--sk-panel-elevated);
+  color: var(--sk-ink);
+}
+
+/* Adapt showcase utility surfaces cleanly in Daylight mode */
+[data-theme="daylight"] .sk-showcase-shell .sankofa-navigation {
+  background-color: var(--sk-panel);
+  border-color: var(--sk-border);
+}
+[data-theme="daylight"] .sk-showcase-shell .text-white {
+  color: var(--sk-ink);
+}
+[data-theme="daylight"] .sk-showcase-shell .text-slate-100,
+[data-theme="daylight"] .sk-showcase-shell .text-slate-200 {
+  color: #18181B;
+}
+[data-theme="daylight"] .sk-showcase-shell .text-slate-300,
+[data-theme="daylight"] .sk-showcase-shell .text-slate-400,
+[data-theme="daylight"] .sk-showcase-shell .text-slate-500 {
+  color: var(--sk-muted);
+}
+[data-theme="daylight"] .sk-showcase-shell .text-amber-300,
+[data-theme="daylight"] .sk-showcase-shell .text-amber-400 {
+  color: var(--sk-accent);
+}
+[data-theme="daylight"] .sk-showcase-shell .bg-slate-900,
+[data-theme="daylight"] .sk-showcase-shell .bg-slate-900\/40,
+[data-theme="daylight"] .sk-showcase-shell .bg-slate-900\/50,
+[data-theme="daylight"] .sk-showcase-shell .bg-slate-900\/60,
+[data-theme="daylight"] .sk-showcase-shell .bg-slate-900\/70,
+[data-theme="daylight"] .sk-showcase-shell .bg-slate-950,
+[data-theme="daylight"] .sk-showcase-shell .bg-slate-950\/80 {
+  background-color: var(--sk-panel);
+}
+[data-theme="daylight"] .sk-showcase-shell .border-slate-700,
+[data-theme="daylight"] .sk-showcase-shell .border-slate-800,
+[data-theme="daylight"] .sk-showcase-shell .border-slate-800\/80 {
+  border-color: var(--sk-border);
+}
+[data-theme="daylight"] .sk-showcase-shell .hover\:bg-slate-800:hover,
+[data-theme="daylight"] .sk-showcase-shell .hover\:bg-slate-800\/80:hover {
+  background-color: var(--sk-panel-elevated);
+}
+[data-theme="daylight"] .sk-showcase-shell .hover\:text-white:hover {
+  color: var(--sk-ink);
+}
+[data-theme="daylight"] .sk-showcase-shell .bg-amber-500 {
+  background-color: var(--sk-cta-bg);
+  color: var(--sk-cta-ink);
+}
+[data-theme="daylight"] .sk-showcase-shell .sankofa-reading-progress {
+  background: var(--sk-accent);
+}
+
+/* Keep the reading progress accent synchronized in Spatial mode */
+[data-theme="spatial"] .sk-showcase-shell .sankofa-reading-progress {
+  background: var(--sk-accent);
+}

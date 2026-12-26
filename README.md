@@ -98,7 +98,7 @@ The registry has **65 entries**. **63** have supported imports from `@sankofa/ui
 | Customer Reviews Full Page | Pages | Internal template with embedded storefront ratings and reviews. |
 | Recipes & Lifestyle Full Page | Pages | Internal template with embedded storefront recipe data. |
 
-Additional package exports include `ProductCatalogue`, `buildRepairSummary`, `createOfflineOutbox`, `getDiagnosticActionLabel`, `validateLegalConfig`.
+Additional package exports include `ActionGroup`, `ProductCatalogue`, `RequestConsent`, `buildRepairSummary`, `createOfflineOutbox`, `getDiagnosticActionLabel`, `validateLegalConfig`.
 
 <!-- END GENERATED INVENTORY -->
 
@@ -170,3 +170,7 @@ See [docs/native-web-primitives.md](docs/native-web-primitives.md) and [src/libr
 ## Shared icon and text conventions
 
 Use the same semantic icon across Sankofa products: home/overview (Home), components/library (LayoutGrid), saved offline (Download), documentation (BookOpen), settings (Settings), profile (UserRound). Supply an accessible full action name; known compact navigation uses the icon rather than a broken or truncated label. Content titles remain visible, and narrow TopicBrowser layouts stack cards to preserve entire words. Do not use line-clamp, break-all or overflow-wrap:anywhere for ordinary action labels or content titles. Technical identifiers may use scrollable code surfaces. See the live Topic Browser preview for keyboard paging and meaningful lesson icons.
+
+## Request consent component
+
+[Request consent usage and props](docs/request-consent.md).
