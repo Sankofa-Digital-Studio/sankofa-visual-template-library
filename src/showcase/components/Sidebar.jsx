@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { followRoute } from '../navigation';
 
-export default function Sidebar({ components = [], componentHref, onSelectComponent }) {
-  const grouped = components.reduce((groups, item) => {
-    if (!groups.has(item.category)) groups.set(item.category, []);
-    groups.get(item.category).push(item);
+function Sidebar({ components = [], componentHref, onSelectComponent }) {
+  const grouped = useMemo(() => {
+    const groups = new Map();
+    for (const item of components) {
+      if (!groups.has(item.category)) groups.set(item.category, []);
+      groups.get(item.category).push(item);
+    }
     return groups;
-  }, new Map());
+  }, [components]);
   return <div className="grid min-w-0 gap-5 p-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Component results">
     {[...grouped].map(([category, items]) => <section key={category}>
       <h2 className="mb-2 text-sm font-semibold text-amber-300">{category}</h2>
@@ -22,3 +25,5 @@ export default function Sidebar({ components = [], componentHref, onSelectCompon
     </section>)}
   </div>;
 }
+
+export default React.memo(Sidebar);

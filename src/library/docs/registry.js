@@ -1172,5 +1172,7 @@ export const UI_EXPORT_NAMES = [...new Set([
   'buildRepairSummary',
   'validateLegalConfig',
   // Available in the library source before it had a standalone showcase entry.
+  'ActionGroup',
   'ProductCatalogue',
+  'RequestConsent',
 ])].sort();

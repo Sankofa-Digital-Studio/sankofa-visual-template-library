@@ -9,3 +9,4 @@ export { OperationalMetricStrip } from './OperationalMetricStrip';
 export { InteractiveStatCard } from './InteractiveStatCard';
 export { OfflineSyncStatus } from './OfflineSyncStatus';
 export { Sparkline } from './Sparkline';
+export { RequestConsent } from './RequestConsent';
