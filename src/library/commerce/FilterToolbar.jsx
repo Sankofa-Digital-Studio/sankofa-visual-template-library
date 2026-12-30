@@ -1,5 +1,7 @@
-import React, { useId, useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
+
+const EMPTY_OPTIONS = [];
 
 /**
  * FilterToolbar
@@ -11,7 +13,7 @@ export function FilterToolbar({
   searchLabel = 'Search',
   filterLabel = 'All statuses',
   filterAriaLabel = 'Filter category',
-  filterOptions = [],
+  filterOptions = EMPTY_OPTIONS,
   search: controlledSearch,
   selectedFilter: controlledFilter,
   onFilterChange,
@@ -34,24 +36,25 @@ export function FilterToolbar({
       : localFilter;
   const hasActiveFilters = searchValue.trim().length > 0 || filterValue.length > 0;
 
-  const normalizedOptions = Array.isArray(filterOptions)
-    ? filterOptions
-        .filter((opt) => opt !== null && opt !== undefined)
-        .map((opt) =>
-          typeof opt === 'string' || typeof opt === 'number'
-            ? { label: String(opt), value: String(opt) }
-            : opt,
-        )
-        .filter(
-          (opt) =>
-            opt &&
-            opt.value !== undefined &&
-            opt.value !== null &&
-            opt.label !== undefined &&
-            opt.label !== null,
-        )
-        .map((opt) => ({ ...opt, value: String(opt.value) }))
-    : [];
+  const normalizedOptions = useMemo(() => {
+    if (!Array.isArray(filterOptions)) return EMPTY_OPTIONS;
+    const result = [];
+    for (const opt of filterOptions) {
+      if (opt === null || opt === undefined) continue;
+      if (typeof opt === 'string' || typeof opt === 'number') {
+        const text = String(opt);
+        result.push({ label: text, value: text });
+      } else if (
+        opt.value !== undefined &&
+        opt.value !== null &&
+        opt.label !== undefined &&
+        opt.label !== null
+      ) {
+        result.push({ ...opt, value: String(opt.value) });
+      }
+    }
+    return result;
+  }, [filterOptions]);
 
   const emitChange = (nextSearch, nextFilter) => {
     if (controlledSearch === undefined) setLocalSearch(nextSearch);
@@ -93,7 +96,7 @@ export function FilterToolbar({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        {normalizedOptions.length > 0 && (
+        {normalizedOptions.length > 0 ? (
           <div className="min-w-0">
             <label htmlFor={filterId} className="sr-only">
               {filterAriaLabel}
@@ -113,9 +116,9 @@ export function FilterToolbar({
               ))}
             </select>
           </div>
-        )}
+        ) : null}
 
-        {hasActiveFilters && (
+        {hasActiveFilters ? (
           <button
             type="button"
             onClick={clearFilters}
@@ -124,13 +127,13 @@ export function FilterToolbar({
             <X size={14} aria-hidden="true" />
             <span>Clear</span>
           </button>
-        )}
+        ) : null}
 
-        {parsedResultCount !== null && (
+        {parsedResultCount !== null ? (
           <span role="status" className="px-2 text-xs text-slate-400">
             {parsedResultCount} {parsedResultCount === 1 ? 'result' : 'results'}
           </span>
-        )}
+        ) : null}
 
         {children}
       </div>

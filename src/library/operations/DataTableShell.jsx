@@ -1,11 +1,21 @@
 import React, { useMemo, useState } from 'react';
 
-export function DataTableShell({ columns = [], rows = [], emptyLabel = 'No records found', selectable = false, onRowSelect = () => {} }) {
+const EMPTY_LIST = [];
+const NOOP = () => {};
+const naturalCollator = new Intl.Collator(undefined, { numeric: true });
+
+export function DataTableShell({ columns = EMPTY_LIST, rows = EMPTY_LIST, emptyLabel = 'No records found', selectable = false, onRowSelect = NOOP }) {
   const [sort, setSort] = useState(null);
   const [selected, setSelected] = useState(null);
-  const sortedRows = useMemo(() => sort ? [...rows].sort((a, b) =>
-    String(a[sort] ?? '').localeCompare(String(b[sort] ?? ''), undefined, { numeric: true })
-  ) : rows, [rows, sort]);
+  const sortedRows = useMemo(
+    () =>
+      sort
+        ? rows.toSorted((a, b) =>
+            naturalCollator.compare(String(a[sort] ?? ''), String(b[sort] ?? '')),
+          )
+        : rows,
+    [rows, sort],
+  );
 
   function select(row) {
     setSelected(row.id ?? row);
@@ -17,7 +27,7 @@ export function DataTableShell({ columns = [], rows = [], emptyLabel = 'No recor
       <table className="min-w-full text-left text-sm">
         <thead className="bg-slate-950/70 text-xs uppercase tracking-wide text-slate-400">
           <tr>
-            {selectable && <th scope="col" className="px-4"><span className="sr-only">Selection</span></th>}
+            {selectable ? <th scope="col" className="px-4"><span className="sr-only">Selection</span></th> : null}
             {columns.map((column) => <th key={column.key} scope="col" aria-sort={sort === column.key ? 'ascending' : undefined} className="px-4">
               {column.sortable === false ? <span className="block py-3">{column.label}</span> :
                 <button type="button" className="min-h-11 text-left font-semibold" onClick={() => setSort(column.key)}>{column.label}</button>}
@@ -28,10 +38,10 @@ export function DataTableShell({ columns = [], rows = [], emptyLabel = 'No recor
           {sortedRows.length ? sortedRows.map((row, index) => {
             const isSelected = selected === (row.id ?? row);
             return <tr key={row.id ?? index} className={isSelected ? 'bg-amber-400/10' : 'hover:bg-slate-800/50'} onClick={() => select(row)}>
-              {selectable && <td className="px-4 py-3">
+              {selectable ? <td className="px-4 py-3">
                 <input type="checkbox" checked={isSelected} onClick={(event) => event.stopPropagation()}
                   onChange={() => select(row)} aria-label={`Select row ${index + 1}`} />
-              </td>}
+              </td> : null}
               {columns.map((column) => <td key={column.key} className="px-4 py-3 text-slate-200">
                 {column.render ? column.render(row[column.key], row) : row[column.key]}
               </td>)}

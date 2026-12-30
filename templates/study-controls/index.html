@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sankofa · Study components</title><link rel="stylesheet" href="sankofa.css">
+<style>body{max-width:46rem;background:#f4f7f6;color:#10353d;font:1rem/1.55 system-ui;margin:2rem auto;padding:0 1rem}dialog{width:min(80vw,24rem);border:0;border-radius:18px}dialog::backdrop{background:#10353daa}button{min-height:44px}</style>
+<h1>Study components</h1><main id="examples"></main><footer></footer><dialog aria-label="Guide"></dialog>
+<script type="module">
+import {footer,accordion,carousel,walkthrough} from './sankofa.mjs'
+function paragraph(text){
+ const p=document.createElement('p')
+ p.textContent=text
+ return p
+}
+const slides=document.createElement('div')
+carousel(slides,[paragraph('Choose a topic.'),paragraph('Read the example and predict the outcome before revealing the answer. Then compare your reasoning to the explanation.')],'Lesson')
+accordion(document.querySelector('main'),[
+ {title:'Lessons',body:[slides]},
+ {title:'Practice',body:[paragraph('A dot indicates saved activity. This demo uses sample data.')],activity:true}
+])
+const guide=document.createElement('button')
+guide.textContent='Open guide'
+guide.onclick=()=>walkthrough(document.querySelector('dialog'),[['Explore','Select a section to open it.'],['Review','Previous and Next move through slides.']])
+footer(document.querySelector('footer'),'Sankofa Digital','Learning tools',[guide])
+</script></html>

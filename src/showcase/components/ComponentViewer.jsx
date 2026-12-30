@@ -48,21 +48,21 @@ export const ComponentViewer = ({ component, tab, onSelectTab, offline = false, 
   return (
     <article className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8 space-y-8">
       {/* Component Header Card */}
-      <div className="relative p-4 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 shadow-xl backdrop-blur-md">
+      <div className="sk-surface-card relative rounded-xl p-4 sm:p-7">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-full">
+              <span className="sk-eyebrow px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider">
                 {component.category}
               </span>
-              <span className="break-all text-xs text-slate-400 font-mono">
+              <span className="break-all text-xs font-mono" style={{ color: 'var(--sk-muted)' }}>
                 #{component.id}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: 'var(--sk-ink)' }}>
               {component.name}
             </h1>
-            <p className="mt-2 text-sm text-slate-300 max-w-2xl leading-relaxed">
+            <p className="mt-2 text-sm max-w-2xl leading-relaxed" style={{ color: 'var(--sk-muted)' }}>
               {component.tagline}
             </p>
           </div>
@@ -72,7 +72,7 @@ export const ComponentViewer = ({ component, tab, onSelectTab, offline = false, 
             {actions}
             <button
               onClick={() => copy(component.exportCode)}
-              className="flex items-center gap-1.5 min-h-11 px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all shadow-md shadow-amber-500/20 active:scale-95"
+              className="sk-cta-primary flex items-center gap-1.5 min-h-11 px-3.5 py-2 text-xs font-semibold active:scale-95"
             >
               {copiedNotification ? (
                 <>
@@ -122,7 +122,7 @@ export const ComponentViewer = ({ component, tab, onSelectTab, offline = false, 
 
       {/* Tab Panels */}
       {activeTab === 'preview' && (
-        <div {...panelProps('preview')} className="rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8 shadow-xl">
+        <div {...panelProps('preview')} className="sk-surface-card rounded-xl p-6 sm:p-7">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
             <div>
               <h3 className="text-sm font-semibold text-white">Interactive Playground</h3>
